@@ -78,8 +78,18 @@ const { currentPath = '/', transparent = false } = Astro.props;
 <script>
   const header = document.querySelector('.header');
   const headerCta = document.getElementById('header-cta');
-  const heroSection = document.querySelector('.hero');
+  const mobileHeaderCta = document.getElementById('mobile-header-cta');
   let ticking = false;
+
+  function showCta(el: Element | null) {
+    el?.classList.remove('opacity-0', 'pointer-events-none');
+    el?.classList.add('opacity-100');
+  }
+
+  function hideCta(el: Element | null) {
+    el?.classList.add('opacity-0', 'pointer-events-none');
+    el?.classList.remove('opacity-100');
+  }
 
   function updateHeader() {
     const scrollY = window.scrollY;
@@ -93,20 +103,20 @@ const { currentPath = '/', transparent = false } = Astro.props;
 
     // Show/hide CTA based on hero CTA button visibility
     const heroCta = document.getElementById('hero-cta');
-    if (heroCta && headerCta) {
+    if (heroCta) {
       const heroCtaRect = heroCta.getBoundingClientRect();
       // Show header CTA when hero CTA goes behind the header (top < 100px)
       if (heroCtaRect.top < 100) {
-        headerCta.classList.remove('opacity-0', 'pointer-events-none');
-        headerCta.classList.add('opacity-100');
+        showCta(headerCta);
+        showCta(mobileHeaderCta);
       } else {
-        headerCta.classList.add('opacity-0', 'pointer-events-none');
-        headerCta.classList.remove('opacity-100');
+        hideCta(headerCta);
+        hideCta(mobileHeaderCta);
       }
-    } else if (headerCta && !heroCta) {
+    } else {
       // No hero on this page - always show header CTA
-      headerCta.classList.remove('opacity-0', 'pointer-events-none');
-      headerCta.classList.add('opacity-100');
+      showCta(headerCta);
+      showCta(mobileHeaderCta);
     }
 
     ticking = false;

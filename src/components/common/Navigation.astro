@@ -30,17 +30,29 @@ const { currentPath = '/' } = Astro.props;
     ))}
   </ul>
 
-  <!-- Mobile Menu Button -->
-  <button
-    class="mobile-menu-btn lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5"
-    aria-label="Toggle menu"
-    aria-expanded="false"
-    aria-controls="mobile-menu"
-  >
-    <span class="menu-line w-6 h-0.5 bg-text-primary transition-all duration-300"></span>
-    <span class="menu-line w-6 h-0.5 bg-text-primary transition-all duration-300"></span>
-    <span class="menu-line w-6 h-0.5 bg-text-primary transition-all duration-300"></span>
-  </button>
+  <!-- Mobile CTA + Menu Button -->
+  <div class="flex items-center gap-3 lg:hidden">
+    <!-- Mobile Reserve Button -->
+    <a
+      href="/reservation"
+      id="mobile-header-cta"
+      class="mobile-header-cta btn btn-primary text-xs py-2 px-3 opacity-0 pointer-events-none"
+    >
+      Reserve
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button
+      class="mobile-menu-btn flex flex-col justify-center items-center w-10 h-10 gap-1.5"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="menu-line w-6 h-0.5 bg-text-primary transition-all duration-300"></span>
+      <span class="menu-line w-6 h-0.5 bg-text-primary transition-all duration-300"></span>
+      <span class="menu-line w-6 h-0.5 bg-text-primary transition-all duration-300"></span>
+    </button>
+  </div>
 
   <!-- Mobile Menu Overlay -->
   <div
@@ -93,6 +105,10 @@ const { currentPath = '/' } = Astro.props;
 </nav>
 
 <style>
+  .mobile-header-cta {
+    transition: opacity 0.3s ease;
+  }
+
   .nav-link:hover .nav-underline {
     transform: scaleX(1);
   }
