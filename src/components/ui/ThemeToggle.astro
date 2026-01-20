@@ -1,0 +1,88 @@
+---
+
+---
+
+<button
+  class="theme-toggle w-10 h-10 flex items-center justify-center border border-gold/20 hover:border-gold/50 transition-colors"
+  aria-label="Toggle dark/light mode"
+  title="Toggle theme"
+  data-theme-toggle
+>
+  <!-- Sun icon (shown in dark mode) -->
+  <svg class="sun-icon w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+  </svg>
+
+  <!-- Moon icon (shown in light mode) -->
+  <svg class="moon-icon w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+  </svg>
+</button>
+
+<script is:inline>
+  // Only initialize once globally
+  if (!window.__themeInitialized) {
+    window.__themeInitialized = true;
+
+    var html = document.documentElement;
+
+    // Get current theme
+    function getTheme() {
+      return html.getAttribute('data-theme') || 'light';
+    }
+
+    // Update all toggle buttons' icons
+    function updateIcons(theme) {
+      document.querySelectorAll('[data-theme-toggle]').forEach(function(btn) {
+        var sun = btn.querySelector('.sun-icon');
+        var moon = btn.querySelector('.moon-icon');
+        if (theme === 'dark') {
+          if (sun) sun.classList.remove('hidden');
+          if (moon) moon.classList.add('hidden');
+        } else {
+          if (sun) sun.classList.add('hidden');
+          if (moon) moon.classList.remove('hidden');
+        }
+      });
+    }
+
+    // Set theme and save
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      updateIcons(theme);
+    }
+
+    // Initialize icons based on current theme
+    updateIcons(getTheme());
+
+    // Add click listeners to all toggle buttons
+    document.querySelectorAll('[data-theme-toggle]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var current = getTheme();
+        setTheme(current === 'light' ? 'dark' : 'light');
+      });
+    });
+
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+      if (!localStorage.getItem('theme')) {
+        setTheme(e.matches ? 'dark' : 'light');
+      }
+    });
+  }
+</script>
+
+<style>
+  .theme-toggle {
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .theme-toggle:hover {
+    transform: rotate(15deg);
+  }
+
+  .theme-toggle:active {
+    transform: scale(0.95);
+  }
+</style>

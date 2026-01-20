@@ -1,0 +1,110 @@
+---
+import '@fontsource/playfair-display/400.css';
+import '@fontsource/playfair-display/500.css';
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@/assets/styles/global.css';
+
+import SEOHead from '@/components/seo/SEOHead.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import Header from '@/components/common/Header.astro';
+import Footer from '@/components/common/Footer.astro';
+import LoadingScreen from '@/components/ui/LoadingScreen.astro';
+import ScrollProgress from '@/components/ui/ScrollProgress.astro';
+import FloatingCTA from '@/components/ui/FloatingCTA.astro';
+
+import { generateRestaurantSchema } from '@/utils/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'restaurant.menu';
+  noIndex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  transparentHeader?: boolean;
+  showLoading?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  ogType,
+  noIndex,
+  schema,
+  transparentHeader = false,
+  showLoading = true,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const defaultSchema = generateRestaurantSchema();
+const pageSchema = schema || defaultSchema;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <SEOHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath || currentPath}
+      ogImage={ogImage}
+      ogType={ogType}
+      noIndex={noIndex}
+    />
+
+    <JsonLd schema={pageSchema} />
+
+    <!-- Preload critical fonts -->
+    <link
+      rel="preload"
+      href="/fonts/playfair-display-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://api.mapbox.com" />
+  </head>
+
+  <body>
+    {showLoading && <LoadingScreen />}
+
+    <ScrollProgress />
+
+    <Header currentPath={currentPath} transparent={transparentHeader} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <FloatingCTA />
+
+    <!-- Smooth scroll and animation scripts -->
+    <script>
+      import { initSmoothScroll } from '@/scripts/smooth-scroll';
+      import { initGSAPAnimations } from '@/scripts/gsap-init';
+
+      // Initialize smooth scrolling
+      initSmoothScroll();
+
+      // Initialize GSAP animations after DOM is ready
+      document.addEventListener('DOMContentLoaded', () => {
+        initGSAPAnimations();
+      });
+    </script>
+  </body>
+</html>

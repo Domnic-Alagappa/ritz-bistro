@@ -1,0 +1,66 @@
+---
+import { PRIVATE_DINING_SPACES } from '@/utils/constants';
+
+const placeholderImages = [
+  'photo-1559339352-11d035aa65de',
+  'photo-1517248135467-4c7edcad34c4',
+  'photo-1544148103-0773bf10d330',
+];
+---
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+  {PRIVATE_DINING_SPACES.map((space, index) => (
+    <article class="private-dining-card group fade-in-section">
+      <div class="bg-background-card border border-gold/10 overflow-hidden hover:border-gold/30 transition-all duration-300 h-full flex flex-col">
+        <!-- Image -->
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img
+            src={`https://images.unsplash.com/${placeholderImages[index]}?w=500&q=80`}
+            alt={space.name}
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-background-card/80 to-transparent"></div>
+
+          <!-- Capacity Badge -->
+          <div class="absolute bottom-4 left-4 flex items-center gap-2 text-text-primary">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="text-sm">Up to {space.capacity} guests</span>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="text-xl font-heading text-text-primary mb-3 group-hover:text-gold transition-colors">
+            {space.name}
+          </h3>
+
+          <p class="text-text-secondary text-sm mb-4 flex-1">
+            {space.description}
+          </p>
+
+          <!-- Features -->
+          <ul class="space-y-2 mb-6">
+            {space.features.map((feature) => (
+              <li class="flex items-center gap-2 text-text-secondary text-sm">
+                <svg class="w-4 h-4 text-gold shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="#inquiry-form"
+            class="btn btn-outline btn-shimmer w-full text-center"
+          >
+            Inquire Now
+          </a>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>

@@ -1,0 +1,86 @@
+---
+interface Props {
+  value: number;
+  suffix?: string;
+  prefix?: string;
+  duration?: number;
+  label: string;
+}
+
+const { value, suffix = '', prefix = '', duration = 2000, label } = Astro.props;
+---
+
+<div class="animated-counter text-center" data-value={value} data-duration={duration}>
+  <div class="counter-value text-4xl lg:text-5xl font-heading text-gold mb-2">
+    <span class="prefix">{prefix}</span>
+    <span class="number">0</span>
+    <span class="suffix">{suffix}</span>
+  </div>
+  <div class="counter-label text-xs uppercase tracking-widest text-text-muted">
+    {label}
+  </div>
+</div>
+
+<script>
+  const counters = document.querySelectorAll('.animated-counter');
+
+  const observerOptions = {
+    threshold: 0.5,
+    rootMargin: '0px',
+  };
+
+  const animateCounter = (counter: Element) => {
+    const valueEl = counter.querySelector('.number');
+    if (!valueEl) return;
+
+    const targetValue = parseInt(counter.getAttribute('data-value') || '0');
+    const duration = parseInt(counter.getAttribute('data-duration') || '2000');
+    const startTime = performance.now();
+
+    const updateCounter = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Easing function for smooth animation
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      const currentValue = Math.floor(easeOutQuart * targetValue);
+
+      valueEl.textContent = currentValue.toLocaleString();
+
+      if (progress < 1) {
+        requestAnimationFrame(updateCounter);
+      } else {
+        valueEl.textContent = targetValue.toLocaleString();
+      }
+    };
+
+    requestAnimationFrame(updateCounter);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  counters.forEach((counter) => {
+    observer.observe(counter);
+  });
+</script>
+
+<style>
+  .animated-counter {
+    padding: 1rem;
+  }
+
+  .counter-value {
+    transition: transform 0.3s ease;
+  }
+
+  .animated-counter:hover .counter-value {
+    transform: scale(1.05);
+  }
+</style>

@@ -1,0 +1,226 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MenuCategory from '@/components/menu/MenuCategory.astro';
+import MenuItem from '@/components/menu/MenuItem.astro';
+import DietaryFilter from '@/components/menu/DietaryFilter.astro';
+import Modal from '@/components/ui/Modal.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import menuData from '@/content/menu.json';
+import { generateMenuSchema, type MenuItem as MenuItemType } from '@/utils/seo';
+
+const { categories, items } = menuData;
+
+// Generate menu schema for SEO
+const menuItems: MenuItemType[] = items.map((item) => ({
+  name: item.name,
+  description: item.description,
+  price: item.price,
+  category: categories.find((c) => c.id === item.category)?.name || item.category,
+  dietary: item.dietary,
+}));
+
+const schema = generateMenuSchema(menuItems);
+---
+
+<BaseLayout
+  title="Menu"
+  description="Explore our exquisite menu featuring seasonal dishes crafted with the finest ingredients. From appetizers to desserts, discover culinary artistry at Ritz Bistro."
+  canonicalPath="/menu"
+  ogImage="/images/og/menu.jpg"
+  ogType="restaurant.menu"
+  schema={schema}
+>
+  <!-- Hero Section -->
+  <section class="pt-32 pb-16 bg-background-elevated relative overflow-hidden">
+    <!-- Breadcrumb -->
+    <div class="container mb-8">
+      <Breadcrumb items={[{ label: 'Menu' }]} />
+    </div>
+    <div class="container">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="flex items-center justify-center gap-4 mb-6">
+          <div class="w-12 h-px bg-gold"></div>
+          <span class="text-gold text-sm uppercase tracking-[0.2em]">Culinary Excellence</span>
+          <div class="w-12 h-px bg-gold"></div>
+        </div>
+
+        <h1 class="text-5xl lg:text-6xl font-heading text-text-primary mb-6">
+          Our Menu
+        </h1>
+
+        <p class="text-text-secondary text-lg">
+          Each dish is thoughtfully crafted by our culinary team, showcasing the finest
+          seasonal ingredients sourced from local farms and artisan producers.
+        </p>
+      </div>
+    </div>
+
+    <!-- Decorative element -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="section">
+    <div class="container">
+      <!-- Category Tabs -->
+      <div class="sticky top-20 lg:top-24 bg-background/95 backdrop-blur-md py-4 z-40 mb-8">
+        <div class="flex flex-wrap justify-center gap-2 lg:gap-0">
+          <button
+            type="button"
+            class="menu-category-tab text-left px-6 py-4 border-b-2 transition-all duration-300 border-gold text-gold"
+            data-category="all"
+            aria-pressed="true"
+          >
+            <span class="block text-sm uppercase tracking-widest font-medium">All</span>
+          </button>
+          {categories.map((category) => (
+            <MenuCategory
+              id={category.id}
+              name={category.name}
+              description={category.description}
+            />
+          ))}
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="mb-8 fade-in-section">
+        <DietaryFilter />
+      </div>
+
+      <!-- Menu Items -->
+      <div class="menu-grid space-y-12">
+        {categories.map((category) => (
+          <div
+            class="menu-category-section fade-in-section"
+            data-section={category.id}
+          >
+            <div class="flex items-center gap-4 mb-6">
+              <h2 class="text-2xl font-heading text-text-primary">{category.name}</h2>
+              <div class="flex-1 h-px bg-gold/20"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {items
+                .filter((item) => item.category === category.id)
+                .map((item, index) => (
+                  <MenuItem
+                    id={item.id}
+                    name={item.name}
+                    description={item.description}
+                    price={item.price}
+                    category={item.category}
+                    dietary={item.dietary}
+                    featured={item.featured}
+                    imageIndex={index}
+                    winePairing={item.winePairing}
+                  />
+                ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- No Results Message -->
+      <div class="no-results hidden text-center py-16">
+        <p class="text-text-secondary text-lg">
+          No dishes match your current filters.
+        </p>
+        <button
+          type="button"
+          class="text-gold hover:text-gold-light mt-4"
+          onclick="document.querySelector('.clear-filters')?.click()"
+        >
+          Clear filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation CTA -->
+  <section class="section bg-background-elevated">
+    <div class="container text-center">
+      <p class="text-gold text-sm uppercase tracking-[0.2em] mb-4">Ready to Dine?</p>
+      <h2 class="text-3xl lg:text-4xl font-heading text-text-primary mb-6">
+        Reserve Your Table
+      </h2>
+      <p class="text-text-secondary max-w-xl mx-auto mb-8">
+        Experience these dishes in the elegant ambiance of our dining room.
+        Make your reservation today.
+      </p>
+      <a
+        href="/reservation"
+        class="btn btn-primary btn-shimmer"
+      >
+        Make a Reservation
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Category tab switching
+  const categoryTabs = document.querySelectorAll('.menu-category-tab');
+  const categorySections = document.querySelectorAll('.menu-category-section');
+  const menuItems = document.querySelectorAll('.menu-item');
+  const noResults = document.querySelector('.no-results');
+
+  function showCategory(categoryId: string) {
+    // Update active tab
+    categoryTabs.forEach((tab) => {
+      const tabCategory = (tab as HTMLElement).dataset.category;
+      const isActive = tabCategory === categoryId;
+      tab.classList.toggle('border-gold', isActive);
+      tab.classList.toggle('text-gold', isActive);
+      tab.classList.toggle('border-transparent', !isActive);
+      tab.classList.toggle('text-text-secondary', !isActive);
+      tab.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    // Show/hide sections
+    if (categoryId === 'all') {
+      categorySections.forEach((section) => {
+        (section as HTMLElement).style.display = '';
+      });
+    } else {
+      categorySections.forEach((section) => {
+        const sectionCategory = (section as HTMLElement).dataset.section;
+        (section as HTMLElement).style.display = sectionCategory === categoryId ? '' : 'none';
+      });
+    }
+
+    // Trigger filter update
+    document.dispatchEvent(new CustomEvent('menu-filtered'));
+  }
+
+  categoryTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const categoryId = (tab as HTMLElement).dataset.category || 'all';
+      showCategory(categoryId);
+    });
+  });
+
+  // Check for no visible items
+  document.addEventListener('menu-filtered', () => {
+    const visibleItems = Array.from(menuItems).filter((item) => {
+      const style = window.getComputedStyle(item as HTMLElement);
+      return style.display !== 'none';
+    });
+
+    if (noResults) {
+      (noResults as HTMLElement).classList.toggle('hidden', visibleItems.length > 0);
+    }
+  });
+</script>
+
+<style>
+  .menu-category-tab {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1023px) {
+    .menu-category-tab {
+      padding: 0.75rem 1rem;
+    }
+  }
+</style>

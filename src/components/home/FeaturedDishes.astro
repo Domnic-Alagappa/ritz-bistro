@@ -1,0 +1,115 @@
+---
+import Button from '@/components/common/Button.astro';
+import menuData from '@/content/menu.json';
+
+const featuredDishes = menuData.items.filter((item) => item.featured).slice(0, 4);
+---
+
+<section class="section bg-background-elevated relative overflow-hidden">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-title fade-in-section">
+      <div class="flex items-center justify-center gap-4 mb-4">
+        <div class="w-12 h-px bg-gold"></div>
+        <span class="text-gold text-sm uppercase tracking-[0.2em]">Culinary Artistry</span>
+        <div class="w-12 h-px bg-gold"></div>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-heading text-text-primary stagger-text">
+        Signature Creations
+      </h2>
+      <p class="mt-4 text-text-secondary max-w-2xl mx-auto">
+        Discover our chef's most celebrated dishes, each one a masterpiece of flavor,
+        texture, and presentation.
+      </p>
+    </div>
+
+    <!-- Featured Dishes Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+      {featuredDishes.map((dish, index) => (
+        <article
+          class="dish-card group fade-in-section"
+          style={`transition-delay: ${index * 100}ms`}
+        >
+          <div class="menu-card-3d bg-background-card border border-gold/10 overflow-hidden hover:border-gold/30 transition-colors duration-300">
+            <!-- Image -->
+            <div class="relative aspect-square overflow-hidden">
+              <img
+                src={`https://images.unsplash.com/photo-${
+                  ['1546039907-7fa05f864c02', '1504674900247-0877df9cc836', '1555939594-58d7cb561ad1', '1565299624946-b28f40a0ae38'][index]
+                }?w=400&q=80`}
+                alt={dish.name}
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                loading="lazy"
+              />
+              <!-- Overlay gradient -->
+              <div class="absolute inset-0 bg-gradient-to-t from-background-card via-transparent to-transparent opacity-60"></div>
+
+              <!-- Category badge -->
+              <span class="absolute top-4 left-4 bg-gold/90 text-background text-xs uppercase tracking-wider px-3 py-1">
+                {dish.category}
+              </span>
+
+              <!-- Dietary badges -->
+              {dish.dietary && dish.dietary.length > 0 && (
+                <div class="absolute top-4 right-4 flex gap-1">
+                  {dish.dietary.includes('vegetarian') && (
+                    <span class="w-6 h-6 bg-green-600/90 rounded-full flex items-center justify-center text-xs" title="Vegetarian">
+                      V
+                    </span>
+                  )}
+                  {dish.dietary.includes('gluten-free') && (
+                    <span class="w-6 h-6 bg-amber-600/90 rounded-full flex items-center justify-center text-xs" title="Gluten-Free">
+                      GF
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="text-lg font-heading text-text-primary group-hover:text-gold transition-colors">
+                  {dish.name}
+                </h3>
+                <span class="text-gold font-medium shrink-0">
+                  ${dish.price}
+                </span>
+              </div>
+              <p class="text-text-secondary text-sm line-clamp-2">
+                {dish.description}
+              </p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- View Full Menu CTA -->
+    <div class="text-center mt-12 fade-in-section">
+      <Button href="/menu" variant="primary" size="lg">
+        View Complete Menu
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </Button>
+    </div>
+  </div>
+
+  <!-- Decorative elements -->
+  <div class="absolute top-0 right-0 w-72 h-72 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
+</section>
+
+<style>
+  .dish-card {
+    perspective: 1000px;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

@@ -1,0 +1,298 @@
+---
+import galleryData from '@/content/gallery.json';
+
+const { categories, images } = galleryData;
+
+const placeholderImages = [
+  'photo-1517248135467-4c7edcad34c4',
+  'photo-1559339352-11d035aa65de',
+  'photo-1414235077428-338989a2e8c0',
+  'photo-1544148103-0773bf10d330',
+  'photo-1550966871-3ed3cdb5ed0c',
+  'photo-1537047902294-62a40c20a6ae',
+  'photo-1578474846511-04ba529f0b88',
+  'photo-1559329007-40df8a9345d8',
+  'photo-1466978913421-dad2ebd01d17',
+  'photo-1585518419759-7fe2e0fbf8a6',
+];
+---
+
+<div class="tour-gallery">
+  <!-- Category Tabs -->
+  <div class="flex flex-wrap justify-center gap-2 mb-12">
+    <button
+      type="button"
+      class="gallery-tab px-6 py-3 text-sm uppercase tracking-widest transition-all duration-300 bg-gold text-background"
+      data-category="all"
+    >
+      All Spaces
+    </button>
+    {categories.map((category) => (
+      <button
+        type="button"
+        class="gallery-tab px-6 py-3 text-sm uppercase tracking-widest transition-all duration-300 border border-gold/20 text-text-secondary hover:border-gold/50 hover:text-text-primary"
+        data-category={category.id}
+      >
+        {category.name}
+      </button>
+    ))}
+  </div>
+
+  <!-- Gallery Grid -->
+  <div class="gallery-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {images.map((image, index) => (
+      <article
+        class="gallery-item group cursor-pointer fade-in-section"
+        data-category={image.category}
+        data-index={index}
+        data-src={`https://images.unsplash.com/${placeholderImages[index % placeholderImages.length]}?w=1200&q=80`}
+        data-alt={image.alt}
+      >
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img
+            src={`https://images.unsplash.com/${placeholderImages[index % placeholderImages.length]}?w=600&q=80`}
+            alt={image.alt}
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <div class="text-center">
+              <svg class="w-10 h-10 text-gold mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+              </svg>
+              <span class="text-text-primary text-sm">View Larger</span>
+            </div>
+          </div>
+
+          <!-- Category Badge -->
+          <span class="absolute bottom-4 left-4 bg-background/80 backdrop-blur-sm text-gold text-xs uppercase tracking-wider px-3 py-1">
+            {categories.find((c) => c.id === image.category)?.name || image.category}
+          </span>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <!-- No Results -->
+  <div class="no-results hidden text-center py-16">
+    <p class="text-text-secondary">No images in this category.</p>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox fixed inset-0 z-[300] hidden bg-background/95 backdrop-blur-md">
+  <div class="lightbox-container h-full flex flex-col">
+    <!-- Header -->
+    <div class="flex items-center justify-between p-4">
+      <span class="lightbox-counter text-text-secondary text-sm">1 / 10</span>
+      <button
+        class="lightbox-close w-10 h-10 flex items-center justify-center text-text-primary hover:text-gold transition-colors"
+        aria-label="Close lightbox"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Image Container -->
+    <div class="flex-1 flex items-center justify-center px-4 pb-4 relative">
+      <!-- Navigation Arrows -->
+      <button
+        class="lightbox-prev absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-background transition-all duration-300 z-10"
+        aria-label="Previous image"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <button
+        class="lightbox-next absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-background transition-all duration-300 z-10"
+        aria-label="Next image"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- Image -->
+      <div class="max-w-5xl max-h-full">
+        <img
+          class="lightbox-image max-w-full max-h-[70vh] object-contain mx-auto"
+          src=""
+          alt=""
+        />
+        <p class="lightbox-caption text-center text-text-secondary text-sm mt-4"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Gallery filtering
+  const tabs = document.querySelectorAll('.gallery-tab');
+  const items = document.querySelectorAll('.gallery-item');
+  const noResults = document.querySelector('.no-results');
+
+  function filterGallery(category: string) {
+    tabs.forEach((tab) => {
+      const tabCategory = (tab as HTMLElement).dataset.category;
+      const isActive = tabCategory === category;
+      tab.classList.toggle('bg-gold', isActive);
+      tab.classList.toggle('text-background', isActive);
+      tab.classList.toggle('border', !isActive);
+      tab.classList.toggle('border-gold/20', !isActive);
+      tab.classList.toggle('text-text-secondary', !isActive);
+    });
+
+    let visibleCount = 0;
+    items.forEach((item) => {
+      const itemCategory = (item as HTMLElement).dataset.category;
+      const show = category === 'all' || itemCategory === category;
+      (item as HTMLElement).style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    noResults?.classList.toggle('hidden', visibleCount > 0);
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const category = (tab as HTMLElement).dataset.category || 'all';
+      filterGallery(category);
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = lightbox?.querySelector('.lightbox-image') as HTMLImageElement;
+  const lightboxCaption = lightbox?.querySelector('.lightbox-caption');
+  const lightboxCounter = lightbox?.querySelector('.lightbox-counter');
+  const closeBtn = lightbox?.querySelector('.lightbox-close');
+  const prevBtn = lightbox?.querySelector('.lightbox-prev');
+  const nextBtn = lightbox?.querySelector('.lightbox-next');
+
+  let currentIndex = 0;
+  let visibleItems: HTMLElement[] = [];
+
+  function updateLightbox() {
+    const item = visibleItems[currentIndex];
+    if (!item) return;
+
+    const src = item.dataset.src || '';
+    const alt = item.dataset.alt || '';
+
+    if (lightboxImage) {
+      lightboxImage.src = src;
+      lightboxImage.alt = alt;
+    }
+    if (lightboxCaption) {
+      lightboxCaption.textContent = alt;
+    }
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${currentIndex + 1} / ${visibleItems.length}`;
+    }
+  }
+
+  function openLightbox(index: number) {
+    visibleItems = Array.from(items).filter((item) => {
+      return (item as HTMLElement).style.display !== 'none';
+    }) as HTMLElement[];
+
+    currentIndex = index;
+    updateLightbox();
+    lightbox?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox?.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function prevImage() {
+    currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
+    updateLightbox();
+  }
+
+  function nextImage() {
+    currentIndex = (currentIndex + 1) % visibleItems.length;
+    updateLightbox();
+  }
+
+  // Event listeners
+  items.forEach((item, index) => {
+    item.addEventListener('click', () => {
+      openLightbox(index);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  prevBtn?.addEventListener('click', prevImage);
+  nextBtn?.addEventListener('click', nextImage);
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (lightbox?.classList.contains('hidden')) return;
+
+    switch (e.key) {
+      case 'Escape':
+        closeLightbox();
+        break;
+      case 'ArrowLeft':
+        prevImage();
+        break;
+      case 'ArrowRight':
+        nextImage();
+        break;
+    }
+  });
+
+  // Close on backdrop click
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox || (e.target as HTMLElement).classList.contains('lightbox-container')) {
+      closeLightbox();
+    }
+  });
+
+  // Touch swipe support
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  lightbox?.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+
+  lightbox?.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        nextImage();
+      } else {
+        prevImage();
+      }
+    }
+  });
+</script>
+
+<style>
+  .gallery-item {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .lightbox {
+    animation: fade-in 0.3s ease;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>

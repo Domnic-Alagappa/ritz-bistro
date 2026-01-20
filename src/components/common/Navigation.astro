@@ -1,0 +1,173 @@
+---
+import { NAVIGATION_ITEMS } from '@/utils/constants';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<nav class="navigation" aria-label="Main navigation">
+  <!-- Desktop Navigation -->
+  <ul class="nav-desktop hidden lg:flex items-center gap-8">
+    {NAVIGATION_ITEMS.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          class:list={[
+            'nav-link relative py-2 text-sm uppercase tracking-widest transition-colors duration-300',
+            currentPath === item.href
+              ? 'text-gold'
+              : 'text-text-secondary hover:text-text-primary',
+          ]}
+          aria-current={currentPath === item.href ? 'page' : undefined}
+        >
+          {item.label}
+          <span class="nav-underline absolute bottom-0 left-0 w-full h-px bg-gold transform scale-x-0 origin-left transition-transform duration-300" />
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <!-- Mobile Menu Button -->
+  <button
+    class="mobile-menu-btn lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5"
+    aria-label="Toggle menu"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+  >
+    <span class="menu-line w-6 h-0.5 bg-text-primary transition-all duration-300"></span>
+    <span class="menu-line w-6 h-0.5 bg-text-primary transition-all duration-300"></span>
+    <span class="menu-line w-6 h-0.5 bg-text-primary transition-all duration-300"></span>
+  </button>
+
+  <!-- Mobile Menu Overlay -->
+  <div
+    id="mobile-menu"
+    class="mobile-menu fixed inset-0 z-50 bg-white/98 backdrop-blur-md transform translate-x-full transition-transform duration-500 lg:hidden"
+    aria-hidden="true"
+  >
+    <div class="flex flex-col h-full pt-24 px-8">
+      <ul class="flex flex-col gap-6">
+        {NAVIGATION_ITEMS.map((item, index) => (
+          <li
+            class="mobile-nav-item opacity-0 transform translate-x-8"
+            style={`transition-delay: ${index * 100}ms`}
+          >
+            <a
+              href={item.href}
+              class:list={[
+                'block text-3xl font-heading tracking-wide transition-colors duration-300',
+                currentPath === item.href
+                  ? 'text-gold'
+                  : 'text-text-primary hover:text-gold',
+              ]}
+              aria-current={currentPath === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-auto pb-12">
+        <div class="gold-line w-24 h-px mb-6"></div>
+        <p class="text-text-secondary text-sm mb-4">Reservations</p>
+        <a href="tel:+15551234567" class="text-gold text-lg hover:text-gold-light">
+          +1 (555) 123-4567
+        </a>
+      </div>
+    </div>
+
+    <!-- Close Button -->
+    <button
+      class="close-menu-btn absolute top-6 right-6 w-10 h-10 flex items-center justify-center"
+      aria-label="Close menu"
+    >
+      <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<style>
+  .nav-link:hover .nav-underline {
+    transform: scaleX(1);
+  }
+
+  .nav-link[aria-current='page'] .nav-underline {
+    transform: scaleX(1);
+  }
+
+  /* Mobile menu open state */
+  .mobile-menu.is-open {
+    transform: translateX(0);
+  }
+
+  .mobile-menu.is-open .mobile-nav-item {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  /* Hamburger animation */
+  .mobile-menu-btn.is-active .menu-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .mobile-menu-btn.is-active .menu-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-btn.is-active .menu-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+  const closeMenuBtn = document.querySelector('.close-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileNavLinks = document.querySelectorAll('.mobile-menu a');
+
+  function openMenu() {
+    mobileMenu?.classList.add('is-open');
+    mobileMenu?.setAttribute('aria-hidden', 'false');
+    mobileMenuBtn?.classList.add('is-active');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    mobileMenu?.classList.remove('is-open');
+    mobileMenu?.setAttribute('aria-hidden', 'true');
+    mobileMenuBtn?.classList.remove('is-active');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.classList.contains('is-open');
+    if (isOpen) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  closeMenuBtn?.addEventListener('click', closeMenu);
+
+  // Close menu on link click
+  mobileNavLinks.forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Close menu on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu?.classList.contains('is-open')) {
+      closeMenu();
+    }
+  });
+</script>

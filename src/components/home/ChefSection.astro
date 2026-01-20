@@ -1,0 +1,107 @@
+---
+const teamMembers = [
+  {
+    name: 'Sophia Chen',
+    role: 'Executive Chef',
+    bio: 'With 20 years of experience in Michelin-starred kitchens across Paris and New York, Chef Sophia brings a unique fusion of French technique and Asian inspiration.',
+    image: 'photo-1583394293214-28ez9e9e6434',
+    awards: ['James Beard Award 2022', 'Best Chef NYC 2021'],
+  },
+  {
+    name: 'Marcus Williams',
+    role: 'Head Pastry Chef',
+    bio: 'A graduate of Le Cordon Bleu, Marcus creates desserts that are as visually stunning as they are delicious, blending classic techniques with modern artistry.',
+    image: 'photo-1577219491135-ce391730fb2c',
+    awards: ['Pastry Chef of the Year 2023'],
+  },
+  {
+    name: 'Elena Rodriguez',
+    role: 'Sommelier',
+    bio: 'Master Sommelier Elena curates our award-winning wine program, with expertise spanning Old World classics to exciting New World discoveries.',
+    image: 'photo-1594744803329-e58b31de8bf5',
+    awards: ['Master Sommelier', 'Wine Spectator Award'],
+  },
+];
+
+const placeholderImages = [
+  'photo-1581299894007-aaa50297cf16',
+  'photo-1507003211169-0a1dd7228f2d',
+  'photo-1573496359142-b8d87734a5a2',
+];
+---
+
+<section class="section bg-background-elevated" id="team">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-title fade-in-section">
+      <div class="flex items-center justify-center gap-4 mb-4">
+        <div class="w-12 h-px bg-gold"></div>
+        <span class="text-gold text-sm uppercase tracking-[0.2em]">Meet Our Team</span>
+        <div class="w-12 h-px bg-gold"></div>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-heading text-text-primary mb-4">
+        Culinary Artisans
+      </h2>
+      <p class="text-text-secondary max-w-2xl mx-auto">
+        Our passionate team of culinary experts brings together decades of experience
+        and a shared commitment to excellence.
+      </p>
+    </div>
+
+    <!-- Team Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+      {teamMembers.map((member, index) => (
+        <article class="team-member group fade-in-section">
+          <div class="relative">
+            <!-- Image -->
+            <div class="relative aspect-[3/4] overflow-hidden mb-6">
+              <img
+                src={`https://images.unsplash.com/${placeholderImages[index]}?w=500&q=80`}
+                alt={member.name}
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+              <!-- Overlay on hover -->
+              <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/10 transition-colors duration-300"></div>
+              <!-- Gold corner accent -->
+              <div class="absolute top-0 left-0 w-16 h-16 border-l-2 border-t-2 border-gold/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="absolute bottom-0 right-0 w-16 h-16 border-r-2 border-b-2 border-gold/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="text-center">
+              <h3 class="text-xl font-heading text-text-primary mb-1 group-hover:text-gold transition-colors">
+                {member.name}
+              </h3>
+              <p class="text-gold text-sm uppercase tracking-wider mb-4">
+                {member.role}
+              </p>
+              <p class="text-text-secondary text-sm leading-relaxed mb-4">
+                {member.bio}
+              </p>
+
+              <!-- Awards -->
+              <div class="flex flex-wrap justify-center gap-2">
+                {member.awards.map((award) => (
+                  <span class="text-xs bg-gold/10 text-gold px-3 py-1">
+                    {award}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .team-member {
+    transition: transform 0.3s ease;
+  }
+
+  .team-member:hover {
+    transform: translateY(-8px);
+  }
+</style>

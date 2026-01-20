@@ -1,0 +1,104 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  date: string;
+  time: string;
+  description: string;
+  price: number;
+  capacity: number;
+  image?: string;
+}
+
+const { id, title, date, time, description, price, capacity, image } = Astro.props;
+
+const eventDate = new Date(date);
+const formattedDate = eventDate.toLocaleDateString('en-US', {
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+});
+
+const placeholderImages = [
+  'photo-1414235077428-338989a2e8c0',
+  'photo-1559339352-11d035aa65de',
+  'photo-1517248135467-4c7edcad34c4',
+  'photo-1544148103-0773bf10d330',
+];
+---
+
+<article class="event-card group fade-in-section">
+  <div class="bg-background-card border border-gold/10 overflow-hidden hover:border-gold/30 transition-all duration-300">
+    <!-- Image -->
+    <div class="relative aspect-[16/9] overflow-hidden">
+      <img
+        src={image || `https://images.unsplash.com/${placeholderImages[Math.floor(Math.random() * placeholderImages.length)]}?w=600&q=80`}
+        alt={title}
+        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-background-card via-transparent to-transparent"></div>
+
+      <!-- Date Badge -->
+      <div class="absolute top-4 left-4 bg-gold text-background px-4 py-2 text-center">
+        <span class="block text-2xl font-heading leading-none">{eventDate.getDate()}</span>
+        <span class="block text-xs uppercase tracking-wider">{eventDate.toLocaleDateString('en-US', { month: 'short' })}</span>
+      </div>
+
+      <!-- Price -->
+      <div class="absolute top-4 right-4 bg-background/80 backdrop-blur-sm text-gold px-3 py-1">
+        <span class="text-sm font-medium">${price}/person</span>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="p-6">
+      <div class="flex items-center gap-4 text-xs text-text-muted mb-3">
+        <span class="flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {time}
+        </span>
+        <span class="flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          {capacity} guests max
+        </span>
+      </div>
+
+      <h3 class="text-xl font-heading text-text-primary mb-2 group-hover:text-gold transition-colors">
+        {title}
+      </h3>
+
+      <p class="text-text-secondary text-sm mb-4 line-clamp-2">
+        {description}
+      </p>
+
+      <p class="text-text-muted text-xs mb-4">
+        {formattedDate}
+      </p>
+
+      <a
+        href={`/events/${id}`}
+        class="inline-flex items-center gap-2 text-gold text-sm hover:text-gold-light transition-colors"
+      >
+        Learn More
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

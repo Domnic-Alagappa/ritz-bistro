@@ -1,0 +1,52 @@
+{
+  "testimonials": [
+    {
+      "id": "1",
+      "name": "Sarah Mitchell",
+      "role": "Food Critic, NY Times",
+      "quote": "Ritz Bistro delivers an unforgettable dining experience. Every dish is a masterpiece of flavor and presentation. The attention to detail is extraordinary.",
+      "rating": 5,
+      "date": "2024-01-15"
+    },
+    {
+      "id": "2",
+      "name": "James Chen",
+      "role": "Executive Chef",
+      "quote": "As a chef myself, I appreciate the artistry and precision that goes into every plate at Ritz Bistro. The seasonal tasting menu is nothing short of spectacular.",
+      "rating": 5,
+      "date": "2024-02-20"
+    },
+    {
+      "id": "3",
+      "name": "Emily & David Rodriguez",
+      "role": "Anniversary Celebration",
+      "quote": "We celebrated our 25th anniversary here and it was magical. The private dining room, the sommelier's wine pairing suggestions, and the impeccable service made it truly special.",
+      "rating": 5,
+      "date": "2024-03-10"
+    },
+    {
+      "id": "4",
+      "name": "Michael Thompson",
+      "role": "Regular Guest",
+      "quote": "The filet mignon is simply the best I've ever had. The bone marrow butter elevates it to another level. This has become my go-to spot for important business dinners.",
+      "rating": 5,
+      "date": "2024-01-28"
+    },
+    {
+      "id": "5",
+      "name": "Dr. Amanda Foster",
+      "role": "Wine Enthusiast",
+      "quote": "The wine cellar at Ritz Bistro is impressive. The sommelier helped us discover some incredible bottles we never would have found on our own. A true gem.",
+      "rating": 5,
+      "date": "2024-02-05"
+    },
+    {
+      "id": "6",
+      "name": "Robert & Lisa Kim",
+      "role": "Engagement Dinner",
+      "quote": "I proposed to my wife here, and the staff made everything perfect. From the hidden champagne to the beautiful presentation, every detail was thoughtfully arranged.",
+      "rating": 5,
+      "date": "2024-03-22"
+    }
+  ]
+}

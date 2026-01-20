@@ -1,0 +1,96 @@
+---
+import ParallaxCanvas from '@/components/three/ParallaxCanvas.astro';
+import Button from '@/components/common/Button.astro';
+---
+
+<section class="hero relative min-h-screen flex items-center justify-center overflow-hidden">
+  <!-- Three.js Background -->
+  <ParallaxCanvas />
+
+  <!-- Gradient Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-white/70 via-white/50 to-white"></div>
+
+  <!-- Hero Content -->
+  <div class="hero-content container relative z-10 text-center px-4">
+    <!-- Decorative Element -->
+    <div class="flex items-center justify-center gap-4 mb-6 hero-subtitle opacity-0">
+      <div class="w-12 h-px bg-gold"></div>
+      <span class="text-gold text-sm uppercase tracking-[0.3em]">Est. 1987</span>
+      <div class="w-12 h-px bg-gold"></div>
+    </div>
+
+    <!-- Main Title -->
+    <h1 class="hero-title text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-heading text-text-primary mb-6 opacity-0">
+      Ritz Bistro
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="hero-subtitle text-lg md:text-xl text-text-secondary max-w-2xl mx-auto mb-10 opacity-0">
+      Experience the art of fine dining in an atmosphere of refined elegance.
+      Where culinary mastery meets unforgettable moments.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div id="hero-cta" class="hero-cta flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0">
+      <Button href="/reservation" variant="primary" size="lg">
+        Reserve Your Table
+      </Button>
+      <Button href="/menu" variant="outline" size="lg">
+        Explore Our Menu
+      </Button>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2 opacity-0">
+    <a
+      href="#about"
+      class="flex flex-col items-center gap-2 text-gold/80 hover:text-gold transition-colors"
+      aria-label="Scroll to about section"
+    >
+      <span class="text-xs uppercase tracking-widest">Scroll</span>
+      <div class="scroll-mouse w-5 h-8 border border-gold/50 rounded-full relative">
+        <div class="scroll-wheel w-1 h-2 bg-gold rounded-full absolute left-1/2 -translate-x-1/2 top-1.5 animate-bounce"></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(139, 105, 20, 0.08) 0%,
+      transparent 70%
+    );
+  }
+
+  .scroll-wheel {
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-bounce {
+    0%, 100% {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateX(-50%) translateY(8px);
+      opacity: 0.5;
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-wheel {
+      animation: none;
+    }
+
+    .hero-title,
+    .hero-subtitle,
+    .hero-cta,
+    .scroll-indicator {
+      opacity: 1 !important;
+    }
+  }
+</style>

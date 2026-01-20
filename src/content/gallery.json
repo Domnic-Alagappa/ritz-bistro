@@ -1,0 +1,106 @@
+{
+  "categories": [
+    {
+      "id": "main-dining",
+      "name": "Main Dining Room",
+      "description": "Our elegant main dining space featuring floor-to-ceiling windows and crystal chandeliers"
+    },
+    {
+      "id": "private-rooms",
+      "name": "Private Dining",
+      "description": "Intimate spaces perfect for special occasions and private events"
+    },
+    {
+      "id": "bar",
+      "name": "The Bar",
+      "description": "Our sophisticated bar featuring handcrafted cocktails and fine spirits"
+    },
+    {
+      "id": "patio",
+      "name": "Garden Patio",
+      "description": "Al fresco dining in our beautifully landscaped garden setting"
+    }
+  ],
+  "images": [
+    {
+      "id": "main-1",
+      "src": "/images/interior/main-dining-1.jpg",
+      "alt": "Main dining room with elegant table settings and crystal chandelier",
+      "category": "main-dining",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "main-2",
+      "src": "/images/interior/main-dining-2.jpg",
+      "alt": "Panoramic view of the main dining room during evening service",
+      "category": "main-dining",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "main-3",
+      "src": "/images/interior/main-dining-3.jpg",
+      "alt": "Close-up of fine dining table setting with gold accents",
+      "category": "main-dining",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "private-1",
+      "src": "/images/interior/wine-cellar.jpg",
+      "alt": "The Wine Cellar private dining room surrounded by vintage bottles",
+      "category": "private-rooms",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "private-2",
+      "src": "/images/interior/garden-room.jpg",
+      "alt": "The Garden Room with natural lighting and garden views",
+      "category": "private-rooms",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "private-3",
+      "src": "/images/interior/executive-suite.jpg",
+      "alt": "Executive Suite configured for a corporate dinner",
+      "category": "private-rooms",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "bar-1",
+      "src": "/images/interior/bar-1.jpg",
+      "alt": "The bar featuring marble countertops and brass fixtures",
+      "category": "bar",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "bar-2",
+      "src": "/images/interior/bar-2.jpg",
+      "alt": "Bartender crafting a signature cocktail",
+      "category": "bar",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "patio-1",
+      "src": "/images/interior/patio-1.jpg",
+      "alt": "Garden patio dining area under string lights",
+      "category": "patio",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "id": "patio-2",
+      "src": "/images/interior/patio-2.jpg",
+      "alt": "Intimate seating arrangement in the garden",
+      "category": "patio",
+      "width": 1200,
+      "height": 800
+    }
+  ]
+}

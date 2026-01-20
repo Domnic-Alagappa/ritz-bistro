@@ -1,0 +1,124 @@
+---
+import Logo from './Logo.astro';
+import Navigation from './Navigation.astro';
+
+interface Props {
+  currentPath?: string;
+  transparent?: boolean;
+}
+
+const { currentPath = '/', transparent = false } = Astro.props;
+---
+
+<header
+  class:list={[
+    'header fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+    transparent ? 'header-transparent' : 'header-solid',
+  ]}
+  data-transparent={transparent}
+>
+  <div class="container">
+    <div class="flex items-center justify-between h-20 lg:h-24">
+      <Logo size="md" />
+
+      <Navigation currentPath={currentPath} />
+
+      <!-- CTA Button (Desktop) - hidden until scroll past hero -->
+      <a
+        href="/reservation"
+        id="header-cta"
+        class="header-cta hidden lg:inline-flex btn btn-primary btn-shimmer text-xs opacity-0 pointer-events-none"
+      >
+        Reserve a Table
+      </a>
+    </div>
+  </div>
+
+  <!-- Header background gradient for scroll effect -->
+  <div class="header-bg absolute inset-0 -z-10 transition-opacity duration-300"></div>
+</header>
+
+<style>
+  .header {
+    backdrop-filter: blur(0);
+  }
+
+  .header.is-scrolled {
+    backdrop-filter: blur(12px);
+  }
+
+  .header-transparent .header-bg {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    opacity: 1;
+  }
+
+  .header-solid .header-bg {
+    background: rgba(255, 255, 255, 0.98);
+    opacity: 1;
+  }
+
+  .header.is-scrolled .header-bg {
+    background: rgba(255, 255, 255, 0.98);
+    opacity: 1;
+  }
+
+  .header.is-scrolled {
+    box-shadow: 0 1px 0 rgba(139, 105, 20, 0.15);
+  }
+
+  .header-cta {
+    transition: opacity 0.3s ease;
+  }
+</style>
+
+<script>
+  const header = document.querySelector('.header');
+  const headerCta = document.getElementById('header-cta');
+  const heroSection = document.querySelector('.hero');
+  let ticking = false;
+
+  function updateHeader() {
+    const scrollY = window.scrollY;
+
+    // Add scrolled state for background
+    if (scrollY > 50) {
+      header?.classList.add('is-scrolled');
+    } else {
+      header?.classList.remove('is-scrolled');
+    }
+
+    // Show/hide CTA based on hero CTA button visibility
+    const heroCta = document.getElementById('hero-cta');
+    if (heroCta && headerCta) {
+      const heroCtaRect = heroCta.getBoundingClientRect();
+      // Show header CTA when hero CTA goes behind the header (top < 100px)
+      if (heroCtaRect.top < 100) {
+        headerCta.classList.remove('opacity-0', 'pointer-events-none');
+        headerCta.classList.add('opacity-100');
+      } else {
+        headerCta.classList.add('opacity-0', 'pointer-events-none');
+        headerCta.classList.remove('opacity-100');
+      }
+    } else if (headerCta && !heroCta) {
+      // No hero on this page - always show header CTA
+      headerCta.classList.remove('opacity-0', 'pointer-events-none');
+      headerCta.classList.add('opacity-100');
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateHeader);
+      ticking = true;
+    }
+  });
+
+  // Initial check
+  updateHeader();
+</script>

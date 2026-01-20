@@ -1,0 +1,79 @@
+{
+  "upcomingEvents": [
+    {
+      "id": "wine-dinner-feb",
+      "title": "Burgundy Wine Dinner",
+      "date": "2025-02-14",
+      "time": "19:00",
+      "description": "An exclusive five-course dinner paired with rare Burgundy wines from our cellar collection.",
+      "price": 250,
+      "capacity": 24,
+      "image": "/images/events/wine-dinner.jpg"
+    },
+    {
+      "id": "cooking-class",
+      "title": "Chef's Table Cooking Class",
+      "date": "2025-02-21",
+      "time": "14:00",
+      "description": "Join Executive Chef Marcus in an intimate cooking class featuring French culinary techniques.",
+      "price": 175,
+      "capacity": 12,
+      "image": "/images/events/cooking-class.jpg"
+    },
+    {
+      "id": "spring-tasting",
+      "title": "Spring Tasting Menu Preview",
+      "date": "2025-03-01",
+      "time": "18:30",
+      "description": "Be the first to experience our new spring menu featuring the season's finest ingredients.",
+      "price": 195,
+      "capacity": 40,
+      "image": "/images/events/spring-tasting.jpg"
+    },
+    {
+      "id": "jazz-brunch",
+      "title": "Sunday Jazz Brunch",
+      "date": "2025-03-09",
+      "time": "11:00",
+      "description": "Live jazz, bottomless champagne, and our signature brunch menu in the garden room.",
+      "price": 95,
+      "capacity": 60,
+      "image": "/images/events/jazz-brunch.jpg"
+    }
+  ],
+  "privateEventTypes": [
+    {
+      "id": "corporate",
+      "title": "Corporate Events",
+      "description": "Host your next board meeting, client dinner, or team celebration in our private dining spaces.",
+      "features": [
+        "Dedicated event coordinator",
+        "Custom menu options",
+        "AV equipment available",
+        "Flexible seating arrangements"
+      ]
+    },
+    {
+      "id": "weddings",
+      "title": "Weddings & Receptions",
+      "description": "Celebrate your special day with an intimate rehearsal dinner or reception.",
+      "features": [
+        "Personalized menu design",
+        "Wedding cake service",
+        "Champagne toast included",
+        "Floral coordination available"
+      ]
+    },
+    {
+      "id": "celebrations",
+      "title": "Special Celebrations",
+      "description": "Birthdays, anniversaries, and milestone events deserve extraordinary settings.",
+      "features": [
+        "Complimentary celebration cake",
+        "Custom decorations",
+        "Photography-friendly spaces",
+        "Special dietary accommodations"
+      ]
+    }
+  ]
+}

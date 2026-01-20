@@ -1,0 +1,99 @@
+---
+interface Props {
+  variant?: 'primary' | 'outline' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  fullWidth?: boolean;
+  class?: string;
+  shimmer?: boolean;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  disabled = false,
+  fullWidth = false,
+  class: className = '',
+  shimmer = true,
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+
+const sizes = {
+  sm: 'px-4 py-2 text-xs',
+  md: 'px-6 py-3 text-sm',
+  lg: 'px-8 py-4 text-base',
+};
+
+const variants = {
+  primary: 'bg-gold hover:bg-gold-light btn-primary-text',
+  outline: 'bg-transparent text-gold border border-gold hover:bg-gold btn-outline-hover',
+  ghost: 'bg-transparent text-gold hover:text-gold-light',
+};
+---
+
+<Tag
+  class:list={[
+    'btn inline-flex items-center justify-center gap-2 font-medium uppercase tracking-widest transition-all duration-300 relative overflow-hidden',
+    sizes[size],
+    variants[variant],
+    fullWidth && 'w-full',
+    shimmer && variant !== 'ghost' && 'btn-shimmer',
+    disabled && 'opacity-50 cursor-not-allowed pointer-events-none',
+    className,
+  ]}
+  href={href}
+  type={!href ? type : undefined}
+  disabled={!href ? disabled : undefined}
+  aria-disabled={disabled ? 'true' : undefined}
+>
+  <slot />
+</Tag>
+
+<style>
+  .btn {
+    border-radius: 2px;
+  }
+
+  .btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(201, 169, 98, 0.3);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  /* Explicit text colors for buttons - always white on gold */
+  .btn-primary-text {
+    color: #ffffff !important;
+  }
+
+  .btn-outline-hover:hover {
+    color: #ffffff !important;
+  }
+
+  .btn-shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .btn-shimmer:hover::before {
+    left: 100%;
+  }
+</style>

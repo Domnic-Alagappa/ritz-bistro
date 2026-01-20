@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  description: string;
+  isActive?: boolean;
+}
+
+const { id, name, description, isActive = false } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={[
+    'menu-category-tab text-left px-6 py-4 border-b-2 transition-all duration-300',
+    isActive
+      ? 'border-gold text-gold'
+      : 'border-transparent text-text-secondary hover:text-text-primary hover:border-gold/50',
+  ]}
+  data-category={id}
+  aria-pressed={isActive ? 'true' : 'false'}
+>
+  <span class="block text-sm uppercase tracking-widest font-medium">{name}</span>
+  <span class="block text-xs text-text-muted mt-1 hidden lg:block">{description}</span>
+</button>

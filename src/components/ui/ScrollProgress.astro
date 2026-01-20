@@ -1,0 +1,47 @@
+---
+
+---
+
+<div id="scroll-progress" class="scroll-progress fixed top-0 left-0 right-0 h-[2px] z-[999] pointer-events-none">
+  <div class="progress-bar h-full bg-gold origin-left transform scale-x-0"></div>
+</div>
+
+<style>
+  .scroll-progress {
+    background: transparent;
+  }
+
+  .progress-bar {
+    transition: transform 0.1s ease-out;
+    box-shadow: 0 0 10px rgba(201, 169, 98, 0.5);
+  }
+</style>
+
+<script>
+  const progressBar = document.querySelector('.progress-bar') as HTMLElement;
+
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) : 0;
+
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${progress})`;
+    }
+  }
+
+  // Throttle scroll updates
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateProgress();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // Initial update
+  updateProgress();
+</script>

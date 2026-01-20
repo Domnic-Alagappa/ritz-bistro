@@ -1,0 +1,123 @@
+---
+const awards = [
+  {
+    icon: 'michelin',
+    title: '3 Michelin Stars',
+    description: 'Exceptional cuisine, worth a special journey',
+    year: '2024',
+  },
+  {
+    icon: 'beard',
+    title: 'James Beard Award',
+    description: 'Outstanding Restaurant',
+    year: '2023',
+  },
+  {
+    icon: 'wine',
+    title: 'Wine Spectator',
+    description: 'Grand Award Winner',
+    year: '2024',
+  },
+  {
+    icon: 'star',
+    title: 'AAA Five Diamond',
+    description: 'Ultimate in luxury dining',
+    year: '2024',
+  },
+];
+
+const pressFeatures = [
+  { name: 'The New York Times', quote: 'A masterclass in fine dining' },
+  { name: 'Bon Appétit', quote: 'The pinnacle of culinary excellence' },
+  { name: 'Food & Wine', quote: 'An unforgettable experience' },
+  { name: 'Eater', quote: 'NYC\'s most celebrated restaurant' },
+];
+---
+
+<section class="section" id="awards">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-title fade-in-section">
+      <div class="flex items-center justify-center gap-4 mb-4">
+        <div class="w-12 h-px bg-gold"></div>
+        <span class="text-gold text-sm uppercase tracking-[0.2em]">Recognition</span>
+        <div class="w-12 h-px bg-gold"></div>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-heading text-text-primary mb-4">
+        Awards & Accolades
+      </h2>
+    </div>
+
+    <!-- Awards Grid -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+      {awards.map((award) => (
+        <div class="award-card group text-center p-6 border border-gold/10 bg-white hover:border-gold/30 hover:shadow-lg transition-all duration-300 fade-in-section">
+          <!-- Icon -->
+          <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+            {award.icon === 'michelin' && (
+              <svg class="w-12 h-12 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            )}
+            {award.icon === 'beard' && (
+              <svg class="w-12 h-12 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 15c-3.5 0-6.5 1.5-8 4h16c-1.5-2.5-4.5-4-8-4z"/>
+                <circle cx="12" cy="8" r="5"/>
+              </svg>
+            )}
+            {award.icon === 'wine' && (
+              <svg class="w-12 h-12 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M8 22h8M12 17v5M6 2h12l-1 9a5 5 0 01-10 0L6 2z"/>
+              </svg>
+            )}
+            {award.icon === 'star' && (
+              <svg class="w-12 h-12 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9"/>
+              </svg>
+            )}
+          </div>
+
+          <h3 class="text-lg font-heading text-text-primary mb-1 group-hover:text-gold transition-colors">
+            {award.title}
+          </h3>
+          <p class="text-text-secondary text-sm mb-2">
+            {award.description}
+          </p>
+          <span class="text-gold text-xs uppercase tracking-wider">
+            {award.year}
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <!-- Press Features -->
+    <div class="mt-16 pt-12 border-t border-gold/10 fade-in-section">
+      <p class="text-center text-text-muted text-sm uppercase tracking-widest mb-8">
+        As Featured In
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        {pressFeatures.map((press) => (
+          <div class="text-center group">
+            <p class="text-text-primary font-heading text-lg mb-2 group-hover:text-gold transition-colors">
+              {press.name}
+            </p>
+            <p class="text-text-secondary text-sm italic">
+              "{press.quote}"
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .award-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .award-card:hover {
+    transform: translateY(-4px);
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+interface Props {
+  schema: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { schema } = Astro.props;
+
+const jsonLdScript = JSON.stringify(schema);
+---
+
+<script type="application/ld+json" set:html={jsonLdScript} />

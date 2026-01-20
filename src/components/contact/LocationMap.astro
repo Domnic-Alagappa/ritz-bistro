@@ -1,0 +1,144 @@
+---
+import { SITE_CONFIG } from '@/utils/constants';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['location-map relative', className]}>
+  <div id="map" class="w-full h-full min-h-[400px]"></div>
+
+  <!-- Fallback for no JS or API issues -->
+  <noscript>
+    <div class="absolute inset-0 flex items-center justify-center bg-background-elevated">
+      <p class="text-text-secondary text-center p-4">
+        Please enable JavaScript to view the map.<br />
+        <a
+          href={`https://maps.google.com/?q=${SITE_CONFIG.address.street},${SITE_CONFIG.address.city},${SITE_CONFIG.address.state}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-gold hover:text-gold-light"
+        >
+          View on Google Maps
+        </a>
+      </p>
+    </div>
+  </noscript>
+</div>
+
+<script>
+  import mapboxgl from 'mapbox-gl';
+  import 'mapbox-gl/dist/mapbox-gl.css';
+
+  // Note: In production, use an environment variable for the API key
+  // This is a placeholder - replace with your actual Mapbox token
+  const MAPBOX_TOKEN = import.meta.env.PUBLIC_MAPBOX_TOKEN || 'pk.placeholder';
+
+  const coordinates: [number, number] = [-73.9857, 40.7484]; // NYC coordinates
+
+  function initMap() {
+    const mapContainer = document.getElementById('map');
+    if (!mapContainer) return;
+
+    // Check if token is valid
+    if (MAPBOX_TOKEN === 'pk.placeholder') {
+      mapContainer.innerHTML = `
+        <div class="flex items-center justify-center h-full bg-background-elevated">
+          <div class="text-center p-8">
+            <div class="w-16 h-16 mx-auto mb-4 border border-gold/30 rounded-full flex items-center justify-center">
+              <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h4 class="text-text-primary font-heading mb-2">123 Culinary Avenue</h4>
+            <p class="text-text-secondary text-sm mb-4">New York, NY 10001</p>
+            <a
+              href="https://maps.google.com/?q=123+Culinary+Avenue,New+York,NY"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gold hover:text-gold-light text-sm"
+            >
+              Get Directions →
+            </a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    mapboxgl.accessToken = MAPBOX_TOKEN;
+
+    const map = new mapboxgl.Map({
+      container: 'map',
+      style: 'mapbox://styles/mapbox/dark-v11',
+      center: coordinates,
+      zoom: 15,
+      pitch: 45,
+    });
+
+    // Custom marker
+    const markerEl = document.createElement('div');
+    markerEl.innerHTML = `
+      <div class="relative">
+        <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5 text-background" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-gold rotate-45"></div>
+      </div>
+    `;
+
+    new mapboxgl.Marker({ element: markerEl })
+      .setLngLat(coordinates)
+      .setPopup(
+        new mapboxgl.Popup({ offset: 25 }).setHTML(`
+          <div class="p-2">
+            <h4 class="font-bold">Ritz Bistro</h4>
+            <p class="text-sm">123 Culinary Avenue<br>New York, NY 10001</p>
+          </div>
+        `)
+      )
+      .addTo(map);
+
+    // Navigation controls
+    map.addControl(new mapboxgl.NavigationControl(), 'top-right');
+  }
+
+  document.addEventListener('DOMContentLoaded', initMap);
+</script>
+
+<style>
+  .location-map {
+    border: 1px solid rgba(201, 169, 98, 0.2);
+  }
+
+  :global(.mapboxgl-popup-content) {
+    background: #1a1a1a !important;
+    color: #ffffff !important;
+    padding: 12px !important;
+    border-radius: 4px !important;
+  }
+
+  :global(.mapboxgl-popup-tip) {
+    border-top-color: #1a1a1a !important;
+  }
+
+  :global(.mapboxgl-ctrl-group) {
+    background: #1a1a1a !important;
+    border: 1px solid rgba(201, 169, 98, 0.2) !important;
+  }
+
+  :global(.mapboxgl-ctrl-group button) {
+    background: transparent !important;
+    color: #c9a962 !important;
+  }
+
+  :global(.mapboxgl-ctrl-group button:hover) {
+    background: rgba(201, 169, 98, 0.1) !important;
+  }
+</style>

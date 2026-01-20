@@ -1,0 +1,225 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EventCard from '@/components/events/EventCard.astro';
+import PrivateDining from '@/components/events/PrivateDining.astro';
+import InquiryForm from '@/components/events/InquiryForm.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import { CATERING_TIERS } from '@/utils/constants';
+import eventsData from '@/content/events.json';
+---
+
+<BaseLayout
+  title="Events & Private Dining"
+  description="Host your next special occasion at Ritz Bistro. Private dining rooms, corporate events, weddings, and custom catering services available."
+  canonicalPath="/events"
+  ogImage="/images/og/events.jpg"
+>
+  <!-- Hero Section -->
+  <section class="pt-32 pb-16 bg-background-elevated relative overflow-hidden">
+    <!-- Breadcrumb -->
+    <div class="container mb-8">
+      <Breadcrumb items={[{ label: 'Events' }]} />
+    </div>
+    <div class="container">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="flex items-center justify-center gap-4 mb-6">
+          <div class="w-12 h-px bg-gold"></div>
+          <span class="text-gold text-sm uppercase tracking-[0.2em]">Special Occasions</span>
+          <div class="w-12 h-px bg-gold"></div>
+        </div>
+
+        <h1 class="text-5xl lg:text-6xl font-heading text-text-primary mb-6">
+          Events & Private Dining
+        </h1>
+
+        <p class="text-text-secondary text-lg">
+          From intimate gatherings to grand celebrations, let us create an unforgettable
+          experience for your special occasion.
+        </p>
+      </div>
+    </div>
+
+    <div class="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+  </section>
+
+  <!-- Upcoming Events -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title fade-in-section">
+        <h2 class="text-3xl lg:text-4xl font-heading text-text-primary mb-4">
+          Upcoming Events
+        </h2>
+        <p class="text-text-secondary max-w-2xl mx-auto">
+          Join us for exclusive culinary experiences, wine dinners, and special celebrations.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        {eventsData.upcomingEvents.map((event) => (
+          <EventCard
+            id={event.id}
+            title={event.title}
+            date={event.date}
+            time={event.time}
+            description={event.description}
+            price={event.price}
+            capacity={event.capacity}
+            image={event.image}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Private Dining Spaces -->
+  <section class="section bg-background-elevated" id="private-dining">
+    <div class="container">
+      <div class="section-title fade-in-section">
+        <h2 class="text-3xl lg:text-4xl font-heading text-text-primary mb-4">
+          Private Dining Spaces
+        </h2>
+        <p class="text-text-secondary max-w-2xl mx-auto">
+          Intimate settings for memorable gatherings, from business meetings to family celebrations.
+        </p>
+      </div>
+
+      <div class="mt-12">
+        <PrivateDining />
+      </div>
+    </div>
+  </section>
+
+  <!-- Catering Services -->
+  <section class="section" id="catering">
+    <div class="container">
+      <div class="section-title fade-in-section">
+        <h2 class="text-3xl lg:text-4xl font-heading text-text-primary mb-4">
+          Catering Services
+        </h2>
+        <p class="text-text-secondary max-w-2xl mx-auto">
+          Bring the Ritz Bistro experience to your venue with our exceptional catering services.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+        {CATERING_TIERS.map((tier, index) => (
+          <article class:list={[
+            'catering-tier fade-in-section relative bg-background-card border overflow-hidden',
+            index === 1 ? 'border-gold lg:scale-105 z-10' : 'border-gold/10',
+          ]}>
+            {index === 1 && (
+              <div class="absolute top-0 left-0 right-0 bg-gold text-background text-center text-xs uppercase tracking-widest py-2">
+                Most Popular
+              </div>
+            )}
+
+            <div class:list={['p-8', index === 1 && 'pt-14']}>
+              <h3 class="text-2xl font-heading text-text-primary mb-2">{tier.name}</h3>
+              <p class="text-text-secondary text-sm mb-4">{tier.description}</p>
+
+              <div class="flex items-baseline gap-1 mb-6">
+                <span class="text-4xl font-heading text-gold">${tier.pricePerPerson}</span>
+                <span class="text-text-muted text-sm">/person</span>
+              </div>
+
+              <ul class="space-y-3 mb-8">
+                {tier.includes.map((item) => (
+                  <li class="flex items-start gap-3 text-text-secondary text-sm">
+                    <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="#inquiry-form"
+                class:list={[
+                  'btn btn-shimmer w-full text-center',
+                  index === 1 ? 'btn-primary' : 'btn-outline',
+                ]}
+              >
+                Get a Quote
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Private Event Types -->
+  <section class="section bg-background-elevated">
+    <div class="container">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Content -->
+        <div class="fade-in-section">
+          <h2 class="text-3xl lg:text-4xl font-heading text-text-primary mb-6">
+            Your Event, Our Expertise
+          </h2>
+
+          <div class="space-y-6">
+            {eventsData.privateEventTypes.map((eventType) => (
+              <div class="p-6 bg-background-card border border-gold/10">
+                <h3 class="text-xl font-heading text-text-primary mb-2">{eventType.title}</h3>
+                <p class="text-text-secondary text-sm mb-4">{eventType.description}</p>
+                <ul class="flex flex-wrap gap-2">
+                  {eventType.features.map((feature) => (
+                    <li class="text-xs bg-gold/10 text-gold px-3 py-1">
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="relative fade-in-section">
+          <div class="aspect-[4/5] overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&q=80"
+              alt="Private event at Ritz Bistro"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="absolute inset-4 border border-gold/30 pointer-events-none"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquiry Form -->
+  <section class="section" id="inquiry-form">
+    <div class="container">
+      <div class="max-w-3xl mx-auto">
+        <div class="section-title fade-in-section mb-12">
+          <h2 class="text-3xl lg:text-4xl font-heading text-text-primary mb-4">
+            Plan Your Event
+          </h2>
+          <p class="text-text-secondary">
+            Tell us about your event and our team will be in touch to create a personalized experience.
+          </p>
+        </div>
+
+        <div class="bg-background-elevated border border-gold/10 p-6 lg:p-10 fade-in-section">
+          <InquiryForm />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .catering-tier {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .catering-tier:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(201, 169, 98, 0.1);
+  }
+</style>

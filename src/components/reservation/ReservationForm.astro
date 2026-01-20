@@ -1,0 +1,405 @@
+---
+import { PARTY_SIZES, TIME_SLOTS, SPECIAL_OCCASIONS } from '@/utils/constants';
+---
+
+<form id="reservation-form" class="reservation-form space-y-8">
+  <!-- Step 1: Date & Time -->
+  <div class="form-section" data-step="1">
+    <h3 class="text-xl font-heading text-text-primary mb-6 flex items-center gap-3">
+      <span class="w-8 h-8 border border-gold text-gold text-sm flex items-center justify-center">1</span>
+      Select Date & Time
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Date -->
+      <div class="form-group">
+        <label for="date" class="block text-sm text-text-secondary mb-2">
+          Date <span class="text-gold">*</span>
+        </label>
+        <input
+          type="date"
+          id="date"
+          name="date"
+          required
+          class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors"
+        />
+        <p class="form-error text-error text-xs mt-1 hidden"></p>
+      </div>
+
+      <!-- Time -->
+      <div class="form-group">
+        <label for="time" class="block text-sm text-text-secondary mb-2">
+          Time <span class="text-gold">*</span>
+        </label>
+        <select
+          id="time"
+          name="time"
+          required
+          class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors appearance-none"
+        >
+          <option value="" disabled selected>Select time</option>
+          {TIME_SLOTS.map((time) => {
+            const [hours, minutes] = time.split(':').map(Number);
+            const period = hours >= 12 ? 'PM' : 'AM';
+            const displayHours = hours % 12 || 12;
+            const displayTime = `${displayHours}:${minutes.toString().padStart(2, '0')} ${period}`;
+            return <option value={time}>{displayTime}</option>;
+          })}
+        </select>
+        <p class="form-error text-error text-xs mt-1 hidden"></p>
+      </div>
+
+      <!-- Party Size -->
+      <div class="form-group">
+        <label for="partySize" class="block text-sm text-text-secondary mb-2">
+          Party Size <span class="text-gold">*</span>
+        </label>
+        <select
+          id="partySize"
+          name="partySize"
+          required
+          class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors appearance-none"
+        >
+          <option value="" disabled selected>Number of guests</option>
+          {PARTY_SIZES.map((size) => (
+            <option value={size.value}>{size.label}</option>
+          ))}
+        </select>
+        <p class="form-error text-error text-xs mt-1 hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="gold-line"></div>
+
+  <!-- Step 2: Guest Information -->
+  <div class="form-section" data-step="2">
+    <h3 class="text-xl font-heading text-text-primary mb-6 flex items-center gap-3">
+      <span class="w-8 h-8 border border-gold text-gold text-sm flex items-center justify-center">2</span>
+      Guest Information
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- First Name -->
+      <div class="form-group">
+        <label for="firstName" class="block text-sm text-text-secondary mb-2">
+          First Name <span class="text-gold">*</span>
+        </label>
+        <input
+          type="text"
+          id="firstName"
+          name="firstName"
+          required
+          class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors"
+          placeholder="John"
+        />
+        <p class="form-error text-error text-xs mt-1 hidden"></p>
+      </div>
+
+      <!-- Last Name -->
+      <div class="form-group">
+        <label for="lastName" class="block text-sm text-text-secondary mb-2">
+          Last Name <span class="text-gold">*</span>
+        </label>
+        <input
+          type="text"
+          id="lastName"
+          name="lastName"
+          required
+          class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors"
+          placeholder="Doe"
+        />
+        <p class="form-error text-error text-xs mt-1 hidden"></p>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email" class="block text-sm text-text-secondary mb-2">
+          Email <span class="text-gold">*</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors"
+          placeholder="john@example.com"
+        />
+        <p class="form-error text-error text-xs mt-1 hidden"></p>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="phone" class="block text-sm text-text-secondary mb-2">
+          Phone <span class="text-gold">*</span>
+        </label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          required
+          class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors"
+          placeholder="+1 (555) 123-4567"
+        />
+        <p class="form-error text-error text-xs mt-1 hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="gold-line"></div>
+
+  <!-- Step 3: Special Requests -->
+  <div class="form-section" data-step="3">
+    <h3 class="text-xl font-heading text-text-primary mb-6 flex items-center gap-3">
+      <span class="w-8 h-8 border border-gold text-gold text-sm flex items-center justify-center">3</span>
+      Special Requests
+      <span class="text-text-muted text-sm font-normal">(Optional)</span>
+    </h3>
+
+    <div class="space-y-6">
+      <!-- Occasion -->
+      <div class="form-group">
+        <label for="occasion" class="block text-sm text-text-secondary mb-2">
+          Special Occasion
+        </label>
+        <select
+          id="occasion"
+          name="occasion"
+          class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors appearance-none"
+        >
+          <option value="">None</option>
+          {SPECIAL_OCCASIONS.map((occasion) => (
+            <option value={occasion}>{occasion}</option>
+          ))}
+        </select>
+      </div>
+
+      <!-- Special Requests -->
+      <div class="form-group">
+        <label for="requests" class="block text-sm text-text-secondary mb-2">
+          Special Requests
+        </label>
+        <textarea
+          id="requests"
+          name="requests"
+          rows="4"
+          class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors resize-none"
+          placeholder="Dietary restrictions, seating preferences, accessibility needs, etc."
+        ></textarea>
+      </div>
+
+      <!-- Dietary Restrictions -->
+      <div class="form-group">
+        <label class="block text-sm text-text-secondary mb-3">
+          Dietary Restrictions
+        </label>
+        <div class="flex flex-wrap gap-3">
+          {['Vegetarian', 'Vegan', 'Gluten-Free', 'Dairy-Free', 'Nut Allergy', 'Shellfish Allergy'].map((diet) => (
+            <label class="cursor-pointer">
+              <input
+                type="checkbox"
+                name="dietary"
+                value={diet.toLowerCase().replace(' ', '-')}
+                class="sr-only peer"
+              />
+              <span class="inline-block px-4 py-2 border border-gold/20 text-text-secondary text-sm peer-checked:bg-gold peer-checked:text-background peer-checked:border-gold hover:border-gold/50 transition-colors">
+                {diet}
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="pt-4">
+    <button
+      type="submit"
+      class="btn btn-primary btn-shimmer w-full md:w-auto"
+    >
+      <span class="btn-text">Complete Reservation</span>
+      <span class="btn-loading hidden">
+        <svg class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </span>
+    </button>
+
+    <p class="text-text-muted text-xs mt-4">
+      By making a reservation, you agree to our cancellation policy. Reservations can be modified up to 24 hours before your scheduled time.
+    </p>
+  </div>
+
+  <!-- Success Message -->
+  <div class="form-success hidden p-6 bg-success/10 border border-success/30 text-center">
+    <svg class="w-12 h-12 text-success mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <h4 class="text-success text-xl font-heading mb-2">Reservation Confirmed!</h4>
+    <p class="text-text-secondary mb-4">
+      A confirmation email has been sent to your email address.
+    </p>
+    <p class="text-text-primary">
+      Confirmation #: <span class="text-gold font-medium confirmation-number">RB-000000</span>
+    </p>
+  </div>
+
+  <!-- Error Message -->
+  <div class="form-submit-error hidden p-4 bg-error/10 border border-error/30 text-error">
+    <p class="font-medium">Unable to complete reservation.</p>
+    <p class="text-sm mt-1">Please try again or call us directly at +1 (555) 123-4567.</p>
+  </div>
+</form>
+
+<script>
+  import { z } from 'zod';
+
+  const reservationSchema = z.object({
+    date: z.string().min(1, 'Please select a date'),
+    time: z.string().min(1, 'Please select a time'),
+    partySize: z.string().min(1, 'Please select party size'),
+    firstName: z.string().min(2, 'First name must be at least 2 characters'),
+    lastName: z.string().min(2, 'Last name must be at least 2 characters'),
+    email: z.string().email('Please enter a valid email'),
+    phone: z.string().min(10, 'Please enter a valid phone number'),
+    occasion: z.string().optional(),
+    requests: z.string().optional(),
+  });
+
+  const form = document.getElementById('reservation-form') as HTMLFormElement;
+  const submitBtn = form?.querySelector('button[type="submit"]');
+  const btnText = submitBtn?.querySelector('.btn-text');
+  const btnLoading = submitBtn?.querySelector('.btn-loading');
+  const successMsg = form?.querySelector('.form-success');
+  const errorMsg = form?.querySelector('.form-submit-error');
+  const confirmationNumber = form?.querySelector('.confirmation-number');
+
+  function showError(field: string, message: string) {
+    const input = form?.querySelector(`[name="${field}"]`);
+    const errorEl = input?.parentElement?.querySelector('.form-error');
+    if (input && errorEl) {
+      input.classList.add('border-error');
+      errorEl.textContent = message;
+      errorEl.classList.remove('hidden');
+    }
+  }
+
+  function clearErrors() {
+    form?.querySelectorAll('.form-input').forEach((input) => {
+      input.classList.remove('border-error');
+    });
+    form?.querySelectorAll('.form-error').forEach((error) => {
+      error.classList.add('hidden');
+    });
+    successMsg?.classList.add('hidden');
+    errorMsg?.classList.add('hidden');
+  }
+
+  function setLoading(loading: boolean) {
+    if (submitBtn) {
+      (submitBtn as HTMLButtonElement).disabled = loading;
+    }
+    btnText?.classList.toggle('hidden', loading);
+    btnLoading?.classList.toggle('hidden', !loading);
+  }
+
+  function generateConfirmationNumber(): string {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let result = 'RB-';
+    for (let i = 0; i < 6; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    // Validate
+    const result = reservationSchema.safeParse(data);
+    if (!result.success) {
+      result.error.errors.forEach((err) => {
+        showError(err.path[0] as string, err.message);
+      });
+
+      // Scroll to first error
+      const firstError = form.querySelector('.border-error');
+      firstError?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Submit
+    setLoading(true);
+
+    try {
+      // Simulate API call
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      // Generate confirmation number
+      const confNum = generateConfirmationNumber();
+      if (confirmationNumber) {
+        confirmationNumber.textContent = confNum;
+      }
+
+      // Hide form sections
+      form.querySelectorAll('.form-section, .gold-line, button[type="submit"], .pt-4 > p').forEach((el) => {
+        (el as HTMLElement).style.display = 'none';
+      });
+
+      // Show success
+      successMsg?.classList.remove('hidden');
+    } catch {
+      errorMsg?.classList.remove('hidden');
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // Set minimum date to today
+  const dateInput = document.getElementById('date') as HTMLInputElement;
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+
+  // Clear individual field errors on input
+  form?.querySelectorAll('.form-input').forEach((input) => {
+    input.addEventListener('input', () => {
+      input.classList.remove('border-error');
+      const errorEl = input.parentElement?.querySelector('.form-error');
+      errorEl?.classList.add('hidden');
+    });
+  });
+</script>
+
+<style>
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23c9a962'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.25rem;
+    padding-right: 3rem;
+  }
+
+  select option {
+    background: #1a1a1a;
+    color: #ffffff;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.7) sepia(100%) saturate(300%) hue-rotate(10deg);
+    cursor: pointer;
+  }
+
+  .form-input::placeholder {
+    color: var(--color-text-muted);
+  }
+</style>

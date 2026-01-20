@@ -1,0 +1,96 @@
+---
+import Button from '@/components/common/Button.astro';
+import AnimatedCounter from '@/components/ui/AnimatedCounter.astro';
+---
+
+<section id="about" class="section relative overflow-hidden">
+  <div class="container">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <!-- Image Side -->
+      <div class="relative fade-in-section">
+        <!-- Main Image -->
+        <div class="relative aspect-[4/5] overflow-hidden img-zoom">
+          <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+            alt="Elegantly plated dish at Ritz Bistro"
+            class="w-full h-full object-cover parallax-image"
+            data-speed="0.3"
+            loading="lazy"
+          />
+          <!-- Gold frame accent -->
+          <div class="absolute inset-4 border border-gold/30 pointer-events-none"></div>
+        </div>
+
+        <!-- Floating accent image -->
+        <div class="absolute -bottom-8 -right-8 w-48 h-48 lg:w-64 lg:h-64 hidden md:block">
+          <div class="relative w-full h-full overflow-hidden img-zoom">
+            <img
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=80"
+              alt="Chef preparing a dish"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute inset-2 border border-gold/20"></div>
+          </div>
+        </div>
+
+        <!-- Decorative element -->
+        <div class="absolute -top-4 -left-4 w-24 h-24 border border-gold/20 -z-10"></div>
+      </div>
+
+      <!-- Content Side -->
+      <div class="fade-in-section">
+        <!-- Section Label -->
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-px bg-gold gold-line-animate"></div>
+          <span class="text-gold text-sm uppercase tracking-[0.2em]">Our Story</span>
+        </div>
+
+        <!-- Heading -->
+        <h2 class="text-4xl lg:text-5xl font-heading text-text-primary mb-6 stagger-text">
+          A Legacy of Culinary Excellence
+        </h2>
+
+        <!-- Description -->
+        <div class="space-y-4 text-text-secondary">
+          <p>
+            For over three decades, Ritz Bistro has been a beacon of fine dining excellence
+            in the heart of New York City. Founded in 1987 by renowned chef Marcel Laurent,
+            our restaurant has earned a reputation for pushing culinary boundaries while
+            honoring timeless traditions.
+          </p>
+          <p>
+            Every dish that leaves our kitchen is a testament to our unwavering commitment
+            to quality. We source only the finest seasonal ingredients from local farms
+            and artisan producers, transforming them into unforgettable culinary experiences.
+          </p>
+          <p>
+            Our team of passionate chefs, led by Executive Chef Sophia Chen, continues
+            to innovate while maintaining the exacting standards that have made Ritz Bistro
+            a destination for discerning diners worldwide.
+          </p>
+        </div>
+
+        <!-- Stats with Animated Counters -->
+        <div class="grid grid-cols-3 gap-6 mt-10 pt-10 border-t border-gold/10">
+          <AnimatedCounter value={35} suffix="+" label="Years of Excellence" />
+          <AnimatedCounter value={3} label="Michelin Stars" />
+          <AnimatedCounter value={50} suffix="k+" label="Happy Guests" />
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-10">
+          <Button href="/virtual-tour" variant="outline">
+            Take a Virtual Tour
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background decoration -->
+  <div class="absolute top-1/2 left-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
+</section>

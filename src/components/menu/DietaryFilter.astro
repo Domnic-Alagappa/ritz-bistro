@@ -1,0 +1,76 @@
+---
+import { DIETARY_OPTIONS } from '@/utils/constants';
+---
+
+<div class="dietary-filter flex flex-wrap items-center gap-3">
+  <span class="text-text-muted text-sm mr-2">Filter:</span>
+
+  {DIETARY_OPTIONS.map((option) => (
+    <label class="dietary-option group cursor-pointer">
+      <input
+        type="checkbox"
+        name="dietary"
+        value={option.id}
+        class="sr-only peer"
+      />
+      <span class="inline-flex items-center gap-2 px-4 py-2 border border-gold/20 text-text-secondary text-sm transition-all duration-300 peer-checked:bg-gold peer-checked:text-background peer-checked:border-gold hover:border-gold/50">
+        <span>{option.icon}</span>
+        <span>{option.label}</span>
+      </span>
+    </label>
+  ))}
+
+  <button
+    type="button"
+    class="clear-filters text-gold text-sm hover:text-gold-light transition-colors ml-2 hidden"
+    aria-label="Clear all filters"
+  >
+    Clear All
+  </button>
+</div>
+
+<script>
+  const filterCheckboxes = document.querySelectorAll<HTMLInputElement>('.dietary-filter input[type="checkbox"]');
+  const clearButton = document.querySelector('.clear-filters');
+  const menuItems = document.querySelectorAll('.menu-item');
+
+  function filterMenu() {
+    const selectedFilters = Array.from(filterCheckboxes)
+      .filter((cb) => cb.checked)
+      .map((cb) => cb.value);
+
+    // Show/hide clear button
+    if (selectedFilters.length > 0) {
+      clearButton?.classList.remove('hidden');
+    } else {
+      clearButton?.classList.add('hidden');
+    }
+
+    // Filter items
+    menuItems.forEach((item) => {
+      const itemDietary = (item as HTMLElement).dataset.dietary?.split(',').filter(Boolean) || [];
+
+      if (selectedFilters.length === 0) {
+        (item as HTMLElement).style.display = '';
+        return;
+      }
+
+      const matchesFilter = selectedFilters.every((filter) => itemDietary.includes(filter));
+      (item as HTMLElement).style.display = matchesFilter ? '' : 'none';
+    });
+
+    // Trigger re-layout animation
+    document.dispatchEvent(new CustomEvent('menu-filtered'));
+  }
+
+  filterCheckboxes.forEach((checkbox) => {
+    checkbox.addEventListener('change', filterMenu);
+  });
+
+  clearButton?.addEventListener('click', () => {
+    filterCheckboxes.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+    filterMenu();
+  });
+</script>

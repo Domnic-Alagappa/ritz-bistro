@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroSection from '@/components/home/HeroSection.astro';
+import AboutSection from '@/components/home/AboutSection.astro';
+import FeaturedDishes from '@/components/home/FeaturedDishes.astro';
+import ChefSection from '@/components/home/ChefSection.astro';
+import AwardsSection from '@/components/home/AwardsSection.astro';
+import Testimonials from '@/components/home/Testimonials.astro';
+import InstagramFeed from '@/components/home/InstagramFeed.astro';
+import CTASection from '@/components/home/CTASection.astro';
+import { generateRestaurantSchema } from '@/utils/seo';
+---
+
+<BaseLayout
+  description="Experience exquisite fine dining at Ritz Bistro. Our award-winning chefs craft unforgettable culinary journeys using the finest seasonal ingredients. Reserve your table today."
+  ogImage="/images/og/home.jpg"
+  transparentHeader={true}
+  schema={generateRestaurantSchema()}
+>
+  <HeroSection />
+  <AboutSection />
+  <FeaturedDishes />
+  <ChefSection />
+  <AwardsSection />
+  <Testimonials />
+  <InstagramFeed />
+  <CTASection />
+</BaseLayout>

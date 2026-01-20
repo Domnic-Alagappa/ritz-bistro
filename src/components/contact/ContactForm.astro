@@ -1,0 +1,254 @@
+---
+const subjects = [
+  'General Inquiry',
+  'Reservations',
+  'Private Events',
+  'Catering',
+  'Feedback',
+  'Press & Media',
+  'Careers',
+  'Other',
+];
+---
+
+<form id="contact-form" class="space-y-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- First Name -->
+    <div class="form-group">
+      <label for="firstName" class="block text-sm text-text-secondary mb-2">
+        First Name <span class="text-gold">*</span>
+      </label>
+      <input
+        type="text"
+        id="firstName"
+        name="firstName"
+        required
+        class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors"
+        placeholder="John"
+      />
+      <p class="form-error text-error text-xs mt-1 hidden"></p>
+    </div>
+
+    <!-- Last Name -->
+    <div class="form-group">
+      <label for="lastName" class="block text-sm text-text-secondary mb-2">
+        Last Name <span class="text-gold">*</span>
+      </label>
+      <input
+        type="text"
+        id="lastName"
+        name="lastName"
+        required
+        class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors"
+        placeholder="Doe"
+      />
+      <p class="form-error text-error text-xs mt-1 hidden"></p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email" class="block text-sm text-text-secondary mb-2">
+        Email <span class="text-gold">*</span>
+      </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors"
+        placeholder="john@example.com"
+      />
+      <p class="form-error text-error text-xs mt-1 hidden"></p>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group">
+      <label for="phone" class="block text-sm text-text-secondary mb-2">
+        Phone
+      </label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors"
+        placeholder="+1 (555) 123-4567"
+      />
+      <p class="form-error text-error text-xs mt-1 hidden"></p>
+    </div>
+  </div>
+
+  <!-- Subject -->
+  <div class="form-group">
+    <label for="subject" class="block text-sm text-text-secondary mb-2">
+      Subject <span class="text-gold">*</span>
+    </label>
+    <select
+      id="subject"
+      name="subject"
+      required
+      class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors appearance-none cursor-pointer"
+    >
+      <option value="" disabled selected>Select a subject</option>
+      {subjects.map((subject) => (
+        <option value={subject}>{subject}</option>
+      ))}
+    </select>
+    <p class="form-error text-error text-xs mt-1 hidden"></p>
+  </div>
+
+  <!-- Message -->
+  <div class="form-group">
+    <label for="message" class="block text-sm text-text-secondary mb-2">
+      Message <span class="text-gold">*</span>
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      required
+      rows="5"
+      class="form-input w-full bg-background-card border border-gold/20 text-text-primary px-4 py-3 focus:border-gold focus:outline-none transition-colors resize-none"
+      placeholder="How can we help you?"
+    ></textarea>
+    <p class="form-error text-error text-xs mt-1 hidden"></p>
+  </div>
+
+  <!-- Submit Button -->
+  <div>
+    <button
+      type="submit"
+      class="btn btn-primary btn-shimmer w-full md:w-auto"
+    >
+      <span class="btn-text">Send Message</span>
+      <span class="btn-loading hidden">
+        <svg class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- Success Message -->
+  <div class="form-success hidden p-4 bg-success/10 border border-success/30 text-success">
+    <p class="font-medium">Thank you for your message!</p>
+    <p class="text-sm mt-1">We'll get back to you as soon as possible.</p>
+  </div>
+
+  <!-- Error Message -->
+  <div class="form-submit-error hidden p-4 bg-error/10 border border-error/30 text-error">
+    <p class="font-medium">Something went wrong.</p>
+    <p class="text-sm mt-1">Please try again later or contact us directly.</p>
+  </div>
+</form>
+
+<script>
+  import { z } from 'zod';
+
+  const contactSchema = z.object({
+    firstName: z.string().min(2, 'First name must be at least 2 characters'),
+    lastName: z.string().min(2, 'Last name must be at least 2 characters'),
+    email: z.string().email('Please enter a valid email address'),
+    phone: z.string().optional(),
+    subject: z.string().min(1, 'Please select a subject'),
+    message: z.string().min(10, 'Message must be at least 10 characters'),
+  });
+
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const submitBtn = form?.querySelector('button[type="submit"]');
+  const btnText = submitBtn?.querySelector('.btn-text');
+  const btnLoading = submitBtn?.querySelector('.btn-loading');
+  const successMsg = form?.querySelector('.form-success');
+  const errorMsg = form?.querySelector('.form-submit-error');
+
+  function showError(field: string, message: string) {
+    const input = form?.querySelector(`[name="${field}"]`);
+    const errorEl = input?.parentElement?.querySelector('.form-error');
+    if (input && errorEl) {
+      input.classList.add('border-error');
+      errorEl.textContent = message;
+      errorEl.classList.remove('hidden');
+    }
+  }
+
+  function clearErrors() {
+    form?.querySelectorAll('.form-input').forEach((input) => {
+      input.classList.remove('border-error');
+    });
+    form?.querySelectorAll('.form-error').forEach((error) => {
+      error.classList.add('hidden');
+    });
+    successMsg?.classList.add('hidden');
+    errorMsg?.classList.add('hidden');
+  }
+
+  function setLoading(loading: boolean) {
+    if (submitBtn) {
+      submitBtn.disabled = loading;
+    }
+    btnText?.classList.toggle('hidden', loading);
+    btnLoading?.classList.toggle('hidden', !loading);
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    // Validate
+    const result = contactSchema.safeParse(data);
+    if (!result.success) {
+      result.error.errors.forEach((err) => {
+        showError(err.path[0] as string, err.message);
+      });
+      return;
+    }
+
+    // Submit (simulated)
+    setLoading(true);
+
+    try {
+      // Simulate API call
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+
+      // Success
+      form.reset();
+      successMsg?.classList.remove('hidden');
+    } catch {
+      errorMsg?.classList.remove('hidden');
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // Clear individual field errors on input
+  form?.querySelectorAll('.form-input').forEach((input) => {
+    input.addEventListener('input', () => {
+      input.classList.remove('border-error');
+      const errorEl = input.parentElement?.querySelector('.form-error');
+      errorEl?.classList.add('hidden');
+    });
+  });
+</script>
+
+<style>
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23c9a962'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.25rem;
+    padding-right: 3rem;
+  }
+
+  select option {
+    background: #1a1a1a;
+    color: #ffffff;
+  }
+
+  .form-input::placeholder {
+    color: var(--color-text-muted);
+  }
+</style>

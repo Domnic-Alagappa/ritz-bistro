@@ -1,0 +1,243 @@
+{
+  "categories": [
+    {
+      "id": "appetizers",
+      "name": "Appetizers",
+      "description": "Begin your culinary journey with our exquisite starters"
+    },
+    {
+      "id": "mains",
+      "name": "Main Courses",
+      "description": "Masterfully crafted entrées showcasing the finest ingredients"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "description": "Sweet finales to complete your dining experience"
+    },
+    {
+      "id": "beverages",
+      "name": "Beverages",
+      "description": "Curated selections to complement your meal"
+    }
+  ],
+  "items": [
+    {
+      "id": "oysters",
+      "name": "Kumamoto Oysters",
+      "description": "Six pristine oysters served with champagne mignonette, fresh horseradish, and lemon",
+      "price": 28,
+      "category": "appetizers",
+      "dietary": ["gluten-free"],
+      "featured": true,
+      "winePairing": "Chablis Premier Cru or Champagne Brut"
+    },
+    {
+      "id": "foie-gras",
+      "name": "Seared Foie Gras",
+      "description": "Hudson Valley foie gras with caramelized pear, brioche toast, and aged balsamic",
+      "price": 36,
+      "category": "appetizers",
+      "dietary": []
+    },
+    {
+      "id": "burrata",
+      "name": "Heirloom Tomato & Burrata",
+      "description": "Creamy burrata with vine-ripened tomatoes, basil oil, and aged balsamic reduction",
+      "price": 24,
+      "category": "appetizers",
+      "dietary": ["vegetarian", "gluten-free"],
+      "featured": true,
+      "winePairing": "Vermentino or Rosé de Provence"
+    },
+    {
+      "id": "ceviche",
+      "name": "Yellowfin Tuna Ceviche",
+      "description": "Fresh tuna with citrus, avocado, jalapeño, and crispy wonton chips",
+      "price": 26,
+      "category": "appetizers",
+      "dietary": []
+    },
+    {
+      "id": "soup",
+      "name": "Roasted Butternut Squash Soup",
+      "description": "Velvety soup with crème fraîche, toasted pepitas, and maple drizzle",
+      "price": 18,
+      "category": "appetizers",
+      "dietary": ["vegetarian", "gluten-free"]
+    },
+    {
+      "id": "beef-tartare",
+      "name": "Wagyu Beef Tartare",
+      "description": "Hand-cut A5 wagyu with quail egg, capers, and truffle aioli",
+      "price": 32,
+      "category": "appetizers",
+      "dietary": ["gluten-free"]
+    },
+    {
+      "id": "filet-mignon",
+      "name": "Prime Filet Mignon",
+      "description": "8oz center-cut filet with bone marrow butter, truffle pomme purée, and roasted asparagus",
+      "price": 68,
+      "category": "mains",
+      "dietary": ["gluten-free"],
+      "featured": true,
+      "winePairing": "Napa Valley Cabernet Sauvignon or Bordeaux"
+    },
+    {
+      "id": "lobster",
+      "name": "Butter-Poached Maine Lobster",
+      "description": "Whole lobster with drawn butter, fingerling potatoes, and grilled corn",
+      "price": 85,
+      "category": "mains",
+      "dietary": ["gluten-free"]
+    },
+    {
+      "id": "duck",
+      "name": "Roasted Duck Breast",
+      "description": "Muscovy duck with cherry gastrique, wild rice pilaf, and sautéed greens",
+      "price": 52,
+      "category": "mains",
+      "dietary": ["gluten-free"]
+    },
+    {
+      "id": "sea-bass",
+      "name": "Chilean Sea Bass",
+      "description": "Miso-glazed sea bass with bok choy, shiitake mushrooms, and ginger-scallion sauce",
+      "price": 58,
+      "category": "mains",
+      "dietary": ["gluten-free"]
+    },
+    {
+      "id": "lamb",
+      "name": "Colorado Lamb Rack",
+      "description": "Herb-crusted lamb with mint pesto, roasted root vegetables, and lamb jus",
+      "price": 62,
+      "category": "mains",
+      "dietary": []
+    },
+    {
+      "id": "risotto",
+      "name": "Black Truffle Risotto",
+      "description": "Carnaroli rice with preserved black truffle, parmesan, and truffle oil",
+      "price": 42,
+      "category": "mains",
+      "dietary": ["vegetarian", "gluten-free"],
+      "featured": true,
+      "winePairing": "Barolo or White Burgundy"
+    },
+    {
+      "id": "vegan-bowl",
+      "name": "Garden Harvest Bowl",
+      "description": "Seasonal roasted vegetables, ancient grains, tahini dressing, and herb oil",
+      "price": 34,
+      "category": "mains",
+      "dietary": ["vegan", "gluten-free"]
+    },
+    {
+      "id": "pasta",
+      "name": "House-Made Pappardelle",
+      "description": "Fresh pasta with wild mushroom ragù, pecorino, and fresh herbs",
+      "price": 38,
+      "category": "mains",
+      "dietary": ["vegetarian"]
+    },
+    {
+      "id": "chocolate-souffle",
+      "name": "Valrhona Chocolate Soufflé",
+      "description": "Warm chocolate soufflé with vanilla bean ice cream and chocolate sauce",
+      "price": 18,
+      "category": "desserts",
+      "dietary": ["vegetarian"],
+      "featured": true
+    },
+    {
+      "id": "creme-brulee",
+      "name": "Classic Crème Brûlée",
+      "description": "Madagascar vanilla custard with caramelized sugar crust and fresh berries",
+      "price": 14,
+      "category": "desserts",
+      "dietary": ["vegetarian", "gluten-free"]
+    },
+    {
+      "id": "cheesecake",
+      "name": "New York Cheesecake",
+      "description": "Rich cheesecake with graham cracker crust and seasonal fruit compote",
+      "price": 15,
+      "category": "desserts",
+      "dietary": ["vegetarian"]
+    },
+    {
+      "id": "sorbet",
+      "name": "Seasonal Sorbet Trio",
+      "description": "Three house-made sorbets featuring the freshest seasonal fruits",
+      "price": 12,
+      "category": "desserts",
+      "dietary": ["vegan", "gluten-free"]
+    },
+    {
+      "id": "tiramisu",
+      "name": "Classic Tiramisu",
+      "description": "Espresso-soaked ladyfingers with mascarpone cream and cocoa",
+      "price": 14,
+      "category": "desserts",
+      "dietary": ["vegetarian"]
+    },
+    {
+      "id": "cheese-board",
+      "name": "Artisan Cheese Board",
+      "description": "Selection of fine cheeses with honeycomb, nuts, and seasonal accompaniments",
+      "price": 24,
+      "category": "desserts",
+      "dietary": ["vegetarian", "gluten-free"]
+    },
+    {
+      "id": "champagne",
+      "name": "Champagne Selection",
+      "description": "Dom Pérignon, Krug, Veuve Clicquot, and more by the glass or bottle",
+      "price": 25,
+      "category": "beverages",
+      "dietary": ["vegan", "gluten-free"]
+    },
+    {
+      "id": "wine-red",
+      "name": "Reserve Red Wines",
+      "description": "Curated selection from Napa Valley, Bordeaux, and Tuscany",
+      "price": 18,
+      "category": "beverages",
+      "dietary": ["vegan", "gluten-free"]
+    },
+    {
+      "id": "wine-white",
+      "name": "Premium White Wines",
+      "description": "Chardonnay, Sauvignon Blanc, and Riesling from world-renowned vineyards",
+      "price": 16,
+      "category": "beverages",
+      "dietary": ["vegan", "gluten-free"]
+    },
+    {
+      "id": "cocktails",
+      "name": "Signature Cocktails",
+      "description": "Handcrafted cocktails featuring premium spirits and house-made syrups",
+      "price": 18,
+      "category": "beverages",
+      "dietary": ["vegan", "gluten-free"]
+    },
+    {
+      "id": "mocktails",
+      "name": "Artisan Mocktails",
+      "description": "Sophisticated non-alcoholic creations with fresh juices and botanicals",
+      "price": 12,
+      "category": "beverages",
+      "dietary": ["vegan", "gluten-free"]
+    },
+    {
+      "id": "coffee",
+      "name": "Specialty Coffee & Tea",
+      "description": "Single-origin espresso, pour-over coffee, and fine loose-leaf teas",
+      "price": 8,
+      "category": "beverages",
+      "dietary": ["vegan", "gluten-free"]
+    }
+  ]
+}

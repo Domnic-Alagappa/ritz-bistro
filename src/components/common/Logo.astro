@@ -1,0 +1,71 @@
+---
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  showText?: boolean;
+  class?: string;
+}
+
+const { size = 'md', showText = true, class: className = '' } = Astro.props;
+
+const sizes = {
+  sm: { icon: 'w-8 h-8', text: 'text-lg' },
+  md: { icon: 'w-10 h-10', text: 'text-xl' },
+  lg: { icon: 'w-14 h-14', text: 'text-3xl' },
+};
+---
+
+<a href="/" class:list={['logo flex items-center gap-3', className]} aria-label="Ritz Bistro Home">
+  <div class:list={['logo-icon relative', sizes[size].icon]}>
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+      <!-- Outer circle -->
+      <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="1.5" class="text-gold" />
+
+      <!-- Inner decorative elements -->
+      <circle cx="50" cy="50" r="38" stroke="currentColor" stroke-width="0.5" class="text-gold opacity-50" />
+
+      <!-- R letter stylized -->
+      <path
+        d="M35 28h18c8 0 14 6 14 14s-6 14-14 14h-4l16 16h-12l-14-14v14h-8V28h4zm8 8v12h10c3 0 6-3 6-6s-3-6-6-6H43z"
+        fill="currentColor"
+        class="text-gold"
+      />
+
+      <!-- Decorative dots -->
+      <circle cx="50" cy="80" r="2" fill="currentColor" class="text-gold" />
+      <circle cx="20" cy="50" r="2" fill="currentColor" class="text-gold" />
+      <circle cx="80" cy="50" r="2" fill="currentColor" class="text-gold" />
+    </svg>
+  </div>
+
+  {showText && (
+    <div class="logo-text">
+      <span class:list={['font-heading tracking-wider text-text-primary', sizes[size].text]}>
+        Ritz Bistro
+      </span>
+      {size !== 'sm' && (
+        <span class="block text-xs tracking-[0.3em] uppercase text-gold opacity-80">
+          Fine Dining
+        </span>
+      )}
+    </div>
+  )}
+</a>
+
+<style>
+  .logo {
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .logo:hover {
+    opacity: 0.9;
+  }
+
+  .logo-icon {
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover .logo-icon {
+    transform: rotate(5deg);
+  }
+</style>

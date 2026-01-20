@@ -1,0 +1,68 @@
+---
+
+---
+
+<div id="floating-cta" class="floating-cta fixed bottom-6 left-4 right-4 z-50 lg:hidden transform translate-y-24 opacity-0 transition-all duration-500">
+  <a
+    href="/reservation"
+    class="flex items-center justify-center gap-3 w-full bg-gold text-text-primary py-4 px-6 shadow-lg hover:bg-gold-dark transition-colors"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+    </svg>
+    <span class="font-medium uppercase tracking-wider text-sm">Book a Table</span>
+  </a>
+</div>
+
+<script>
+  const floatingCTA = document.getElementById('floating-cta');
+  let lastScrollY = window.scrollY;
+  let ticking = false;
+
+  function updateCTA() {
+    const scrollY = window.scrollY;
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+    const isNearBottom = scrollY + windowHeight > documentHeight - 200;
+
+    // Show after scrolling past hero (approximately viewport height)
+    if (scrollY > windowHeight * 0.8 && !isNearBottom) {
+      floatingCTA?.classList.remove('translate-y-24', 'opacity-0');
+      floatingCTA?.classList.add('translate-y-0', 'opacity-100');
+    } else {
+      floatingCTA?.classList.add('translate-y-24', 'opacity-0');
+      floatingCTA?.classList.remove('translate-y-0', 'opacity-100');
+    }
+
+    // Hide when scrolling down, show when scrolling up
+    if (scrollY > lastScrollY && scrollY > windowHeight) {
+      floatingCTA?.classList.add('translate-y-24');
+    }
+
+    lastScrollY = scrollY;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateCTA);
+      ticking = true;
+    }
+  });
+
+  // Don't show on reservation page
+  if (window.location.pathname.includes('/reservation')) {
+    floatingCTA?.remove();
+  }
+</script>
+
+<style>
+  .floating-cta a {
+    border-radius: 2px;
+    box-shadow: 0 4px 20px rgba(139, 105, 20, 0.3);
+  }
+
+  .floating-cta a:active {
+    transform: scale(0.98);
+  }
+</style>
